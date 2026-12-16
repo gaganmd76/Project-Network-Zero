@@ -1,7 +1,17 @@
 import { ACHIEVEMENTS } from '../data/achievements';
-import { MissionProgressRecord, StudentProgress, ThemeMode } from '../types/network';
+import {
+  LocalSessionStore,
+  MissionProgressRecord,
+  StudentProgress,
+  ThemeMode,
+} from '../types/network';
 
-const STORAGE_KEY = 'pnz_student_progress_v1';
+const LEGACY_STORAGE_KEY = 'pnz_student_progress_v1';
+const SESSION_STORE_KEY = 'pnz_sessions_store_v2';
+
+export function generateProfileId(): string {
+  return `eng-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+}
 
 export function createEmptyMissionRecord(totalQuestions = 3): MissionProgressRecord {
   return {
@@ -17,10 +27,17 @@ export function createEmptyMissionRecord(totalQuestions = 3): MissionProgressRec
   };
 }
 
-export function createInitialProgress(): StudentProgress {
+export function createInitialProgress(
+  nickname = 'Junior Engineer',
+  theme: ThemeMode = 'dark',
+  id = generateProfileId()
+): StudentProgress {
+  const now = new Date().toISOString();
   return {
-    nickname: 'Junior Engineer',
-    theme: 'dark',
+    id,
+    createdAt: now,
+    nickname: nickname.trim() || 'Junior Engineer',
+    theme,
     totalXp: 0,
     unlockedMissionIds: [1],
     completedMissionIds: [],
@@ -29,8 +46,8 @@ export function createInitialProgress(): StudentProgress {
     lastVisitedRoute: '#/',
     recentActivity: [
       {
-        id: 'welcome-event',
-        timestamp: new Date().toISOString(),
+        id: `welcome-${id}`,
+        timestamp: now,
         message: 'Joined NexaTech Network Operations as Junior Network Engineer',
         xpEarned: 0,
       },
@@ -39,48 +56,167 @@ export function createInitialProgress(): StudentProgress {
   };
 }
 
-export function loadProgress(): StudentProgress {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createInitialProgress();
-    const parsed = JSON.parse(raw) as Partial<StudentProgress>;
-    const initial = createInitialProgress();
-    return {
-      ...initial,
-      ...parsed,
-      unlockedMissionIds:
-        Array.isArray(parsed.unlockedMissionIds) && parsed.unlockedMissionIds.length > 0
-          ? Array.from(new Set([1, ...parsed.unlockedMissionIds]))
-          : [1],
-      completedMissionIds: Array.isArray(parsed.completedMissionIds)
-        ? Array.from(new Set(parsed.completedMissionIds))
-        : [],
-      earnedAchievementIds: Array.isArray(parsed.earnedAchievementIds)
-        ? Array.from(new Set(parsed.earnedAchievementIds))
-        : [],
-      missionRecords: parsed.missionRecords ?? {},
-      recentActivity: Array.isArray(parsed.recentActivity)
-        ? parsed.recentActivity.slice(0, 15)
-        : initial.recentActivity,
-      theme: parsed.theme === 'light' ? 'light' : 'dark',
-    };
-  } catch {
-    return createInitialProgress();
-  }
+function normalizeProfile(
+  raw: Partial<StudentProgress>,
+  fallbackId: string,
+  fallbackTheme: ThemeMode
+): StudentProgress {
+  const initial = createInitialProgress(raw.nickname ?? 'Junior Engineer', fallbackTheme, fallbackId);
+  return {
+    ...initial,
+    ...raw,
+    id: raw.id || fallbackId,
+    createdAt: raw.createdAt || initial.createdAt,
+    nickname: (raw.nickname || 'Junior Engineer').trim() || 'Junior Engineer',
+    unlockedMissionIds:
+      Array.isArray(raw.unlockedMissionIds) && raw.unlockedMissionIds.length > 0
+        ? Array.from(new Set([1, ...raw.unlockedMissionIds]))
+        : [1],
+    completedMissionIds: Array.isArray(raw.completedMissionIds)
+      ? Array.from(new Set(raw.completedMissionIds))
+      : [],
+    earnedAchievementIds: Array.isArray(raw.earnedAchievementIds)
+      ? Array.from(new Set(raw.earnedAchievementIds))
+      : [],
+    missionRecords: raw.missionRecords ?? {},
+    recentActivity: Array.isArray(raw.recentActivity)
+      ? raw.recentActivity.slice(0, 15)
+      : initial.recentActivity,
+    theme: raw.theme === 'light' ? 'light' : fallbackTheme,
+  };
 }
 
-export function saveProgress(progress: StudentProgress): void {
+export function loadSessionStore(): LocalSessionStore {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    const rawStore = localStorage.getItem(SESSION_STORE_KEY);
+    if (rawStore) {
+      const parsed = JSON.parse(rawStore) as Partial<LocalSessionStore>;
+      const theme: ThemeMode = parsed.theme === 'light' ? 'light' : 'dark';
+      const normalizedProfiles: Record<string, StudentProgress> = {};
+
+      if (parsed.profiles && typeof parsed.profiles === 'object') {
+        for (const [pid, prof] of Object.entries(parsed.profiles)) {
+          if (prof && typeof prof === 'object') {
+            normalizedProfiles[pid] = normalizeProfile(prof, pid, theme);
+          }
+        }
+      }
+
+      const ids = Object.keys(normalizedProfiles);
+      if (ids.length > 0) {
+        const activeProfileId =
+          parsed.activeProfileId && normalizedProfiles[parsed.activeProfileId]
+            ? parsed.activeProfileId
+            : ids[0];
+        return {
+          activeProfileId,
+          theme,
+          profiles: normalizedProfiles,
+        };
+      }
+    }
+
+    // Migrate legacy single-profile v1 data if present
+    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacyRaw) {
+      const legacyParsed = JSON.parse(legacyRaw) as Partial<StudentProgress>;
+      const theme: ThemeMode = legacyParsed.theme === 'light' ? 'light' : 'dark';
+      const id = generateProfileId();
+      const profile = normalizeProfile(legacyParsed, id, theme);
+      const migrated: LocalSessionStore = {
+        activeProfileId: id,
+        theme,
+        profiles: { [id]: profile },
+      };
+      saveSessionStore(migrated);
+      return migrated;
+    }
+  } catch {
+    // Fall back to clean initial session store
+  }
+
+  const fresh = createInitialProgress();
+  const initialStore: LocalSessionStore = {
+    activeProfileId: fresh.id,
+    theme: 'dark',
+    profiles: { [fresh.id]: fresh },
+  };
+  saveSessionStore(initialStore);
+  return initialStore;
+}
+
+export function saveSessionStore(store: LocalSessionStore): void {
+  try {
+    localStorage.setItem(SESSION_STORE_KEY, JSON.stringify(store));
   } catch {
     // Ignore storage quota errors gracefully
   }
 }
 
-export function resetProgressStorage(): StudentProgress {
-  const fresh = createInitialProgress();
-  saveProgress(fresh);
-  return fresh;
+export function resetActiveProfileInStore(store: LocalSessionStore): LocalSessionStore {
+  const active = store.profiles[store.activeProfileId];
+  const fresh = createInitialProgress(
+    active?.nickname ?? 'Junior Engineer',
+    store.theme,
+    store.activeProfileId
+  );
+  const next: LocalSessionStore = {
+    ...store,
+    profiles: {
+      ...store.profiles,
+      [fresh.id]: fresh,
+    },
+  };
+  saveSessionStore(next);
+  return next;
+}
+
+export function addNewProfileToStore(
+  store: LocalSessionStore,
+  nickname: string
+): LocalSessionStore {
+  const existingCount = Object.keys(store.profiles).length;
+  const fallbackName = `Junior Engineer #${existingCount + 1}`;
+  const cleanName = nickname.trim() || fallbackName;
+  const fresh = createInitialProgress(cleanName, store.theme);
+  const next: LocalSessionStore = {
+    ...store,
+    activeProfileId: fresh.id,
+    profiles: {
+      ...store.profiles,
+      [fresh.id]: fresh,
+    },
+  };
+  saveSessionStore(next);
+  return next;
+}
+
+export function removeProfileFromStore(
+  store: LocalSessionStore,
+  profileId: string
+): LocalSessionStore {
+  const remaining = { ...store.profiles };
+  delete remaining[profileId];
+  const ids = Object.keys(remaining);
+  if (ids.length === 0) {
+    const fresh = createInitialProgress('Junior Engineer', store.theme);
+    const resetStore: LocalSessionStore = {
+      activeProfileId: fresh.id,
+      theme: store.theme,
+      profiles: { [fresh.id]: fresh },
+    };
+    saveSessionStore(resetStore);
+    return resetStore;
+  }
+  const nextActive =
+    store.activeProfileId === profileId ? ids[0] : store.activeProfileId;
+  const next: LocalSessionStore = {
+    ...store,
+    activeProfileId: nextActive,
+    profiles: remaining,
+  };
+  saveSessionStore(next);
+  return next;
 }
 
 export function applyThemeToDocument(theme: ThemeMode): void {
@@ -118,7 +254,9 @@ export function computeLevelFromXp(xp: number): {
 
   const currentFloor = thresholds[currentIdx].xp;
   const nextFloor =
-    currentIdx + 1 < thresholds.length ? thresholds[currentIdx + 1].xp : thresholds[currentIdx].xp + 1000;
+    currentIdx + 1 < thresholds.length
+      ? thresholds[currentIdx + 1].xp
+      : thresholds[currentIdx].xp + 1000;
   const span = nextFloor - currentFloor;
   const progressPercent =
     currentIdx + 1 >= thresholds.length && xp >= currentFloor

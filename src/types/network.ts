@@ -124,6 +124,8 @@ export interface MissionProgressRecord {
 export type ThemeMode = 'dark' | 'light';
 
 export interface StudentProgress {
+  id: string;
+  createdAt: string;
   nickname: string;
   theme: ThemeMode;
   totalXp: number;
@@ -134,6 +136,12 @@ export interface StudentProgress {
   lastVisitedRoute: string;
   recentActivity: ActivityEvent[];
   courseCompletedAt: string | null;
+}
+
+export interface LocalSessionStore {
+  activeProfileId: string;
+  theme: ThemeMode;
+  profiles: Record<string, StudentProgress>;
 }
 
 export type MissionTab = 'briefing' | 'learn' | 'lab' | 'assessment';

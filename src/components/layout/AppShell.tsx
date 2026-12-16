@@ -8,6 +8,7 @@ import {
   Moon,
   RotateCcw,
   Sun,
+  UserPlus,
   X,
 } from 'lucide-react';
 import { MISSIONS } from '../../data/missions';
@@ -18,7 +19,9 @@ interface AppShellProps {
   currentRoute: string;
   navigate: (route: string) => void;
   progress: StudentProgress;
+  profileCount: number;
   onToggleTheme: () => void;
+  onRequestNewSession: () => void;
   onRequestReset: () => void;
   breadcrumbs: Array<{ label: string; route?: string }>;
   children: React.ReactNode;
@@ -28,7 +31,9 @@ export const AppShell: React.FC<AppShellProps> = ({
   currentRoute,
   navigate,
   progress,
+  profileCount,
   onToggleTheme,
+  onRequestNewSession,
   onRequestReset,
   breadcrumbs,
   children,
@@ -63,9 +68,14 @@ export const AppShell: React.FC<AppShellProps> = ({
           </button>
         </div>
 
-        <div className="p-4 border-b border-slate-200 dark:border-slate-800 space-y-2">
-          <div className="text-xs text-slate-500 dark:text-slate-400">
-            Engineer · <span className="font-medium text-slate-900 dark:text-slate-100">{progress.nickname}</span>
+        <div className="p-4 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span className="text-slate-500 dark:text-slate-400 truncate">
+              <span className="font-medium text-slate-900 dark:text-slate-100">{progress.nickname}</span>
+            </span>
+            <span className="font-mono text-[11px] text-slate-500 shrink-0">
+              {profileCount} {profileCount === 1 ? 'session' : 'sessions'}
+            </span>
           </div>
           <div className="flex items-baseline justify-between text-xs">
             <span className="font-medium text-sky-600 dark:text-sky-400">Level {levelInfo.level}</span>
@@ -79,8 +89,15 @@ export const AppShell: React.FC<AppShellProps> = ({
               style={{ width: `${Math.round((completedCount / MISSIONS.length) * 100)}%` }}
             />
           </div>
-          <div className="text-[11px] font-mono tabular-nums text-slate-500">
-            Course Progress: {completedCount}/{MISSIONS.length} Missions
+          <div className="flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-slate-500">
+            <span>{completedCount}/{MISSIONS.length} Missions</span>
+            <button
+              type="button"
+              onClick={onRequestNewSession}
+              className="font-sans font-semibold text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap"
+            >
+              + New Student
+            </button>
           </div>
         </div>
 
@@ -273,6 +290,25 @@ export const AppShell: React.FC<AppShellProps> = ({
               })}
             </div>
             <div className="p-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div className="px-3 py-1 flex items-center justify-between text-xs text-slate-500">
+                <span className="truncate font-medium text-slate-900 dark:text-slate-100">
+                  {progress.nickname}
+                </span>
+                <span className="font-mono text-[11px] shrink-0">
+                  {profileCount} {profileCount === 1 ? 'session' : 'sessions'}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onRequestNewSession();
+                }}
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-sky-600 dark:text-sky-400 hover:bg-sky-500/10"
+              >
+                <UserPlus className="w-4 h-4" />
+                <span>New Student Session</span>
+              </button>
               <button
                 type="button"
                 onClick={onToggleTheme}
@@ -290,7 +326,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-rose-500"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>Reset Progress</span>
+                <span>Reset Active Session</span>
               </button>
             </div>
           </div>

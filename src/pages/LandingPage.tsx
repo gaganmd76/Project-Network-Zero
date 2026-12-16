@@ -6,10 +6,19 @@ import { NetworkCanvas, NetworkConnection, NetworkNode } from '../components/sha
 
 interface LandingPageProps {
   progress: StudentProgress;
+  allProfiles: StudentProgress[];
   navigate: (route: string) => void;
+  onRequestNewSession: () => void;
+  onSwitchProfile: (profileId: string) => void;
 }
 
-export const LandingPage: React.FC<LandingPageProps> = ({ progress, navigate }) => {
+export const LandingPage: React.FC<LandingPageProps> = ({
+  progress,
+  allProfiles,
+  navigate,
+  onRequestNewSession,
+  onSwitchProfile,
+}) => {
   const hasStarted = progress.totalXp > 0 || progress.completedMissionIds.length > 0;
   const nextMissionId =
     MISSIONS.find((m) => !progress.completedMissionIds.includes(m.id))?.id ?? 1;
@@ -88,9 +97,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({ progress, navigate }) 
                 onClick={() => navigate(hasStarted ? `#/mission/${nextMissionId}` : '#/mission/1')}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition-colors whitespace-nowrap"
               >
-                <span>{hasStarted ? `Resume Mission ${String(nextMissionId).padStart(2, '0')}` : 'Start Mission 01'}</span>
+                <span>
+                  {hasStarted
+                    ? progress.completedMissionIds.length >= MISSIONS.length
+                      ? `Review ${progress.nickname}'s Run`
+                      : `Resume Mission ${String(nextMissionId).padStart(2, '0')}`
+                    : 'Start Mission 01'}
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
+              {hasStarted && (
+                <button
+                  type="button"
+                  onClick={onRequestNewSession}
+                  className="px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors whitespace-nowrap"
+                >
+                  New Student? Start Fresh
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => navigate('#/missions')}
@@ -99,8 +123,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({ progress, navigate }) 
                 View All 13 Missions
               </button>
             </div>
+            {allProfiles.length > 1 && (
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <span>Active local session:</span>
+                <select
+                  aria-label="Switch local student profile"
+                  value={progress.id}
+                  onChange={(e) => onSwitchProfile(e.target.value)}
+                  className="rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs text-slate-900 dark:text-slate-100"
+                >
+                  {allProfiles.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.nickname} ({p.completedMissionIds.length}/13 · {p.totalXp} XP)
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             <div className="text-xs text-slate-500 dark:text-slate-400 pt-1">
-              100% client-side interactive simulations · Progress saved automatically in this browser
+              100% client-side interactive simulations · Individual sessions saved locally per browser
             </div>
           </div>
 
