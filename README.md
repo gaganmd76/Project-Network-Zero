@@ -1,11 +1,30 @@
-<div align="center">
+# Project Network Zero
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**Tagline:** Learn Networking. Complete Missions. Become the Engineer.
 
-  <h1>Built with AI Studio</h2>
+Completely developed by **Code n Co (Cyber Security)**.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+Project Network Zero is a 100% static, frontend-only interactive computer networking learning platform built with React, TypeScript, Vite, and Tailwind CSS—designed specifically for zero-backend deployment on **GitHub Pages**.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Local Setup & Development
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser.
+
+## Production Build
+
+```bash
+npm run build
+```
+
+The static production bundle is generated in `dist/` with relative asset paths (`base: './'` in `vite.config.ts`) and hash-based client routing (`#/...`) so refreshing any route works cleanly on GitHub Pages without server rewrite rules.
+
+## Deploying to GitHub Pages
+
+1. Push this repository to GitHub.
+2. Run `npm run build` and deploy the `dist/` folder to your `gh-pages` branch (or configure **Settings → Pages → GitHub Actions** using `actions/upload-pages-artifact` pointing to `./dist`).
+3. No environment variables, API keys, or backend services are required—all simulation logic, subnet validation, and student progress persistence (`localStorage`) run entirely inside the browser.

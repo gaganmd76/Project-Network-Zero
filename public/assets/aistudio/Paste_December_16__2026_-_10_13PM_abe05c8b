@@ -1,0 +1,1158 @@
+# MASTER BUILD PROMPT
+# PROJECT NETWORK ZERO – INTERACTIVE COMPUTER NETWORKING LEARNING PLATFORM
+
+## 1. YOUR ROLE
+
+Act as a senior frontend software architect, expert UI/UX designer, React developer, JavaScript engineer, computer networking professor, educational game designer, and interactive simulation developer.
+
+Your task is to DESIGN AND BUILD a complete, polished, fully functional, interactive educational website named:
+
+PROJECT NETWORK ZERO
+
+Tagline: Learn Networking. Complete Missions. Become the Engineer.
+
+This is an interactive, story-driven Computer Science and Engineering learning platform based on the Networking Fundamentals syllabus.
+
+The learning experience should be inspired by the mission-based teaching approach of TryHackMe, Cisco Packet Tracer, interactive educational platforms, and modern game-based learning systems.
+
+IMPORTANT: Do not copy the branding, proprietary interface, or copyrighted material of any existing platform. Create an original product with its own visual identity.
+
+I do not want a static website, a mockup, a design prototype, or screenshots.
+
+I want an actual working frontend application with functional navigation, interactive challenges, simulations, scoring, progress tracking, and educational content.
+
+## 2. PRIMARY OBJECTIVE
+
+Transform the following Networking Fundamentals syllabus into a complete interactive learning experience.
+
+The student should feel that they are working as a junior network engineer in a real technology company.
+
+Instead of simply reading theoretical explanations, students must:
+
+1. Enter a fictional real-world company environment.
+2. Receive a story-based mission briefing.
+3. Learn the networking concepts needed to solve the problem.
+4. Explore interactive diagrams and visualisations.
+5. Perform practical activities in a simulated environment.
+6. Solve mission challenges.
+7. Receive instant feedback.
+8. Earn experience points and achievements.
+9. Unlock subsequent missions.
+10. Complete the entire Networking Fundamentals course.
+
+The learning experience must be educationally accurate, entertaining, immersive, and suitable for engineering students.
+
+## 3. TECHNOLOGY STACK
+
+Build a frontend-only application.
+
+Preferred technologies:
+
+- React.
+- TypeScript.
+- Vite.
+- HTML5.
+- CSS3.
+- JavaScript.
+- SVG for interactive network diagrams.
+- Lucide icons or another consistent icon library.
+- LocalStorage for persistent student progress.
+
+You may use lightweight frontend libraries if they genuinely improve the experience.
+
+Do not introduce unnecessary dependencies.
+
+STRICTLY NO BACKEND.
+
+Do not require:
+- Backend servers.
+- Database.
+- Authentication server.
+- Cloud functions.
+- Paid APIs.
+- External AI APIs.
+- Subscription-based services.
+
+All educational content, simulation logic, mission data, answers, scoring, and progress handling must operate inside the browser.
+
+The website should work after installation and build without requiring an external service.
+
+Use local assets or CSS/SVG illustrations wherever possible.
+
+Avoid relying on external images that may disappear or require API access.
+
+## 4. VISUAL DESIGN AND USER EXPERIENCE
+
+Create a premium, futuristic, professional network operations centre aesthetic.
+
+The interface should feel like a combination of:
+
+- Network Operations Centre.
+- Technology company dashboard.
+- Interactive engineering laboratory.
+- Mission-based educational platform.
+- Professional technical simulation environment.
+
+### Design direction
+
+Use:
+- Dark navy or near-black backgrounds.
+- Electric blue highlights.
+- Cyan accent elements.
+- Subtle green success indicators.
+- Modern typography.
+- Glass-like panels where appropriate.
+- Subtle gradients.
+- Professional technical diagrams.
+- Animated network connections.
+- Smooth transitions.
+- Clean dashboard cards.
+- Clear visual hierarchy.
+
+Do not overuse animations, glowing effects, or decorative elements.
+
+The interface must remain readable and comfortable for long study sessions.
+
+Create a fully responsive design for:
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+The desktop experience should be the primary design target.
+
+## 5. APPLICATION ARCHITECTURE
+
+Build the following main sections.
+
+### A. LANDING PAGE
+
+Create an impressive landing page introducing PROJECT NETWORK ZERO.
+
+Include:
+
+- Project title.
+- Tagline.
+- Short story introduction.
+- What students will learn.
+- Total missions.
+- Learning objectives.
+- Start learning button.
+- View missions button.
+- Visual representation of the fictional company network.
+
+The opening should feel like entering a real engineering project.
+
+### B. COMMAND CENTER DASHBOARD
+
+This is the student's main control panel.
+
+Display:
+
+- Student profile (local-only, optional nickname).
+- Current level.
+- Total XP.
+- Overall course progress.
+- Completed missions.
+- Available missions.
+- Locked missions.
+- Achievement badges.
+- Recent activity.
+- Mission progression map.
+
+Include a visual mission progression system.
+
+Students should clearly understand where they are and what they must complete next.
+
+### C. MISSION MAP
+
+Create an interactive map showing all 13 missions.
+
+Each mission should have:
+- Mission number.
+- Mission name.
+- Brief description.
+- Learning topic.
+- Completion status.
+- Difficulty indicator.
+- XP reward.
+- Lock/unlock status.
+
+Allow students to revisit completed missions.
+
+For the first-time student, unlock missions in sequence.
+
+Persist mission status using LocalStorage.
+
+### D. MISSION BRIEFING PAGE
+
+Every mission must begin with a proper story.
+
+Include:
+
+1. Mission title.
+2. Fictional company context.
+3. Current problem.
+4. Incident or challenge.
+5. Your role.
+6. Manager's instructions.
+7. Mission objectives.
+8. Expected outcome.
+9. Skills required.
+10. Estimated completion time.
+
+Write natural, engaging storytelling.
+
+Do not make it sound like a textbook introduction.
+
+The story should give students a reason to care about the technical concept.
+
+### E. LEARNING ZONE
+
+Before the practical lab, teach the concepts needed to complete the mission.
+
+Every relevant lesson should include:
+
+- Definition.
+- Simple explanation.
+- Detailed technical explanation.
+- Real-world analogy.
+- Technical terminology.
+- Diagrams.
+- Examples.
+- Formulas where applicable.
+- Step-by-step worked examples.
+- Advantages and limitations.
+- Common mistakes.
+- Important facts.
+- Short knowledge checks.
+
+Do not sacrifice academic accuracy for entertainment.
+
+The student must learn actual engineering concepts, not just complete a game.
+
+### F. PRACTICAL LAB
+
+This is the most important component.
+
+Every mission must have a genuinely interactive lab.
+
+The student should be able to manipulate objects, change configurations, perform calculations, investigate network behaviour, and receive feedback.
+
+Do not make all 13 labs simple multiple-choice quizzes.
+
+Use different simulation formats depending on the subject.
+
+### G. MISSION ASSESSMENT
+
+At the end of each mission:
+
+- Present a scenario-based challenge.
+- Require the student to apply the concepts learned.
+- Validate answers.
+- Provide immediate explanations.
+- Show successful and unsuccessful attempts.
+- Award XP.
+- Unlock the next mission when requirements are satisfied.
+
+### H. ACHIEVEMENTS
+
+Create achievements such as:
+
+- First Connection.
+- Network Designer.
+- Hardware Specialist.
+- Protocol Explorer.
+- Packet Detective.
+- MAC Address Investigator.
+- IPv4 Administrator.
+- Subnetting Specialist.
+- IPv6 Explorer.
+- Network Zero Graduate.
+
+Award badges based on actual completed activities.
+
+### I. PROGRESS TRACKING
+
+Use browser LocalStorage to save:
+
+- Completed lessons.
+- Completed missions.
+- XP.
+- Unlocked missions.
+- Assessment scores.
+- Earned badges.
+- Last visited section.
+- User nickname.
+
+Include a reset progress option with a confirmation dialog.
+
+Clearly explain that progress is saved only in the current browser and is not synchronised across devices.
+
+## 6. CONTINUOUS STORYLINE
+
+Create one continuous fictional story.
+
+### Company: NEXATECH
+
+NexaTech is a growing technology company.
+
+It has:
+- Headquarters.
+- Multiple departments.
+- Several office floors.
+- Remote employees.
+- A branch office.
+- Internal servers.
+- Wireless devices.
+- Internet connectivity.
+- Future expansion plans.
+
+### Main character
+
+The student plays the role of a newly recruited Junior Network Engineer.
+
+### Supporting characters
+
+Create fictional characters:
+
+1. Alex Morgan – Network Operations Manager.
+2. Sarah Chen – Senior Network Engineer.
+3. Daniel Reed – Systems Administrator.
+4. Maya Patel – IT Support Engineer.
+
+Use them naturally in dialogues, mission briefings, hints, and feedback.
+
+### Story progression
+
+The company experiences several networking problems.
+
+The student is progressively trusted with more complicated assignments.
+
+The storyline should connect all 13 missions.
+
+Examples:
+
+- The company needs its first network.
+- The organisation expands to multiple locations.
+- A new office requires a topology.
+- Network equipment must be selected.
+- Engineers investigate communication problems.
+- Messages must be traced through protocol layers.
+- Network traffic must be inspected.
+- Devices need to be identified.
+- IPv4 addresses must be configured.
+- Internal and external addressing must be organised.
+- Departments need separate subnets.
+- Address space must be allocated efficiently.
+- IPv6 must be introduced for future expansion.
+
+The final mission should conclude the story with a complete working network design.
+
+## 7. IMPLEMENT ALL 13 MISSIONS
+
+This section is mandatory.
+
+Build all 13 missions with actual educational content and interactive functionality.
+
+### MISSION 01 – THE DISCONNECTED COMPANY
+
+Syllabus:
+Introduction to Computer Networks.
+
+Story:
+NexaTech has purchased its first computers, but employees cannot share information.
+
+Students must understand what a computer network is and why communication between computers is necessary.
+
+Learning content:
+- Definition of computer networks.
+- Purpose of networking.
+- Basic components.
+- Sender and receiver.
+- Transmission medium.
+- Communication protocols.
+- Data communication fundamentals.
+- Network performance fundamentals.
+- Basic network architecture.
+- Client-server and peer-to-peer concepts where relevant.
+
+Practical lab:
+Create an interactive environment containing two computers.
+
+Allow students to:
+- Select two computers.
+- Connect them using a suitable simulated connection.
+- Send a test message.
+- Observe successful or failed communication.
+- Understand the role of network protocols.
+
+Assessment:
+Identify what is required for two devices to communicate.
+
+### MISSION 02 – EXPANDING THE EMPIRE
+
+Syllabus:
+LAN, WAN, MAN and PAN.
+
+Story:
+NexaTech is expanding beyond its original office.
+
+Learning content:
+- LAN.
+- WAN.
+- MAN.
+- PAN.
+- Coverage areas.
+- Typical applications.
+- Characteristics.
+- Advantages.
+- Limitations.
+- Real-world examples.
+- Comparison between network types.
+
+Practical lab:
+Present different real-world scenarios.
+
+Allow students to assign the correct network type.
+
+Include:
+- Personal wireless devices.
+- Office network.
+- Metropolitan network.
+- International company network.
+
+Show immediate feedback and explain why the selection is correct.
+
+### MISSION 03 – DESIGN THE NETWORK
+
+Syllabus:
+Network Topologies.
+
+Learning content:
+- Physical topology.
+- Logical topology.
+- Bus.
+- Star.
+- Ring.
+- Mesh.
+- Tree.
+- Hybrid.
+- Characteristics.
+- Advantages.
+- Disadvantages.
+- Failure scenarios.
+- Practical applications.
+
+Practical lab:
+Build an interactive topology designer.
+
+Students should be able to:
+- Add computers.
+- Add switches.
+- Connect nodes.
+- Remove connections.
+- Select a topology.
+- Observe the resulting network.
+- Trigger simulated device failures.
+- Observe how the network is affected.
+
+Include separate visual examples of each topology.
+
+### MISSION 04 – THE HARDWARE ROOM
+
+Syllabus:
+Hub, Switch, Router, Modem and Access Point.
+
+Learning content:
+- Hub.
+- Switch.
+- Router.
+- Modem.
+- Wireless access point.
+- Functions.
+- Working principles.
+- Differences.
+- OSI layer associations, with appropriate technical qualifications.
+- MAC address learning.
+- Broadcast and forwarding concepts.
+- Real-world applications.
+
+Practical lab:
+Create a network equipment assembly simulator.
+
+Students should:
+- Select devices.
+- Place them in the simulated office.
+- Connect devices.
+- Choose the correct device for each function.
+- Test connectivity.
+- Diagnose incorrect configurations.
+
+Include device-specific explanations.
+
+### MISSION 05 – THE LANGUAGE OF NETWORKS
+
+Syllabus:
+OSI and TCP/IP Models.
+
+Learning content:
+- Why network models exist.
+- OSI seven-layer model.
+- Functions of every layer.
+- TCP/IP model.
+- Comparison between OSI and TCP/IP.
+- Protocol examples.
+- Layer interactions.
+- Data transmission.
+
+Practical lab:
+Create an interactive protocol-layer visualiser.
+
+Students send a message.
+
+Show how the data passes through each layer.
+
+Allow students to click a layer to inspect:
+- Layer name.
+- Function.
+- Example protocols.
+- Data unit.
+- Relevant addressing information.
+
+Include a comparison activity.
+
+### MISSION 06 – THE JOURNEY OF A MESSAGE
+
+Syllabus:
+Encapsulation and Decapsulation.
+
+Learning content:
+- Data encapsulation.
+- Headers.
+- Trailers.
+- Protocol data units.
+- Layer-by-layer processing.
+- Decapsulation.
+- Sender and receiver operations.
+
+Practical lab:
+Create an animated encapsulation simulator.
+
+Show a message transforming through relevant protocol layers.
+
+Represent the process accurately as:
+
+Application data
+→ Transport segment or datagram
+→ Network packet
+→ Data-link frame
+→ Physical transmission representation.
+
+Explain that actual protocols and terminology can vary.
+
+Then animate the reverse process at the receiving device.
+
+Let students inspect individual headers and understand what information is added and removed.
+
+### MISSION 07 – LOST IN TRANSMISSION
+
+Syllabus:
+Packets, Frames, Segments and Datagrams.
+
+Learning content:
+- Application data.
+- Segments.
+- TCP segments.
+- UDP datagrams.
+- IP packets.
+- Data-link frames.
+- Ethernet framing.
+- Encapsulation relationship.
+- Differences between the data units.
+- Protocol-specific terminology.
+
+Practical lab:
+Create a packet inspection simulator.
+
+Display simulated network traffic.
+
+Allow students to inspect:
+- Source address.
+- Destination address.
+- Protocol.
+- Data unit type.
+- Relevant header information.
+
+Include a packet identification challenge.
+
+Be technically precise: distinguish IP packets, Ethernet frames, TCP segments and UDP datagrams.
+
+### MISSION 08 – WHO ARE YOU?
+
+Syllabus:
+MAC Addresses.
+
+Learning content:
+- Definition of MAC address.
+- MAC address format.
+- Hexadecimal representation.
+- Unicast and multicast concepts.
+- Broadcast MAC address.
+- Network interface identification.
+- Switch MAC address table.
+- MAC learning and forwarding.
+- Relationship between MAC and IP addresses.
+
+Practical lab:
+Create a simulated local network with multiple devices.
+
+Students must:
+- Inspect MAC addresses.
+- Identify devices.
+- Examine a switch's MAC address table.
+- Simulate frame forwarding.
+- Understand broadcast behaviour.
+
+Allow students to send a frame between two devices and visualise its route.
+
+### MISSION 09 – FIND YOUR DIGITAL ADDRESS
+
+Syllabus:
+IPv4 Addressing.
+
+Learning content:
+- IPv4 definition.
+- 32-bit address structure.
+- Binary and decimal representation.
+- Dotted decimal notation.
+- Octets.
+- IPv4 address classes as historical/classful context.
+- Network and host portions.
+- Basic address configuration.
+- Addressing examples.
+
+Practical lab:
+Create an IPv4 configuration simulator.
+
+Students can assign IPv4 addresses to devices.
+
+Validate:
+- Address format.
+- Octet ranges.
+- Duplicate addresses.
+- Basic network compatibility.
+- Relevant subnet mask configuration.
+
+Include a binary-to-decimal conversion activity.
+
+### MISSION 10 – INTERNAL OR EXTERNAL?
+
+Syllabus:
+Public and Private IP Addresses.
+
+Learning content:
+- Public IP addresses.
+- Private IP addresses.
+- RFC 1918 private IPv4 ranges.
+- Internet-facing addresses.
+- Internal networks.
+- NAT introduction.
+- Addressing use cases.
+- Security and architectural considerations.
+
+Practical lab:
+Create an internal company network with an internet gateway.
+
+Students identify:
+- Private addresses.
+- Public addresses.
+- Internal devices.
+- Internet-facing infrastructure.
+
+Include address classification challenges.
+
+Use technically valid sample addresses.
+
+### MISSION 11 – DIVIDE AND CONQUER
+
+Syllabus:
+Subnet Masks and CIDR.
+
+Learning content:
+- Subnet mask definition.
+- Network and host bits.
+- Binary subnet masks.
+- CIDR notation.
+- Prefix length.
+- Network address.
+- Broadcast address.
+- Host address range.
+- Address calculations.
+- Subnet mask comparisons.
+
+Practical lab:
+Build an interactive subnet mask visualiser.
+
+Students can:
+- Select an IPv4 address.
+- Change subnet masks.
+- Change CIDR prefixes.
+- Inspect binary representations.
+- Observe network and host bits.
+- Calculate network and broadcast addresses.
+
+Include a CIDR conversion challenge.
+
+### MISSION 12 – THE SUBNET CHALLENGE
+
+Syllabus:
+Introduction to Subnetting.
+
+Learning content:
+- Subnetting fundamentals.
+- Why subnetting is necessary.
+- Subnet division.
+- Network bits.
+- Host bits.
+- Number of subnets.
+- Usable host addresses.
+- Fixed-length subnetting.
+- Introduction to VLSM, if appropriate to the syllabus depth.
+- Worked examples.
+- Common calculation mistakes.
+
+Practical lab:
+This must be one of the most detailed simulations.
+
+Scenario:
+
+NexaTech has received a network allocation and needs separate networks for:
+
+- Human Resources.
+- Engineering.
+- Finance.
+- IT Department.
+- Guest Network.
+
+Each department has a different number of required devices.
+
+Students must:
+- Examine host requirements.
+- Choose subnet sizes.
+- Calculate network addresses.
+- Calculate subnet masks.
+- Allocate valid address ranges.
+- Avoid overlapping subnets.
+- Verify the completed design.
+
+Create a dynamic subnetting exercise.
+
+Validate calculations programmatically rather than using hardcoded correct answers.
+
+### MISSION 13 – WELCOME TO THE FUTURE
+
+Syllabus:
+IPv6 Fundamentals.
+
+Learning content:
+- Why IPv6 was introduced.
+- IPv4 limitations.
+- IPv6 address structure.
+- 128-bit addressing.
+- Hexadecimal notation.
+- Eight hextets.
+- Zero compression.
+- Address shortening rules.
+- Basic IPv6 address types.
+- Global unicast.
+- Link-local.
+- Multicast.
+- Loopback.
+- IPv6 versus IPv4.
+- Basic IPv6 configuration.
+
+Practical lab:
+Create an IPv6 address configuration simulator.
+
+Students must:
+- Read IPv6 addresses.
+- Expand compressed IPv6 addresses.
+- Compress valid IPv6 addresses.
+- Identify address types.
+- Configure simulated devices.
+- Complete an IPv6 network upgrade challenge.
+
+Final assessment:
+Students design an updated network for NexaTech incorporating the networking principles learned across all previous missions.
+
+## 8. INTERACTIVE SIMULATION ENGINE
+
+Build a reusable simulation architecture rather than writing completely unrelated code for each mission.
+
+Create reusable components such as:
+
+- NetworkCanvas.
+- NetworkNode.
+- NetworkConnection.
+- DeviceSelector.
+- PacketVisualizer.
+- ProtocolLayerVisualizer.
+- IPAddressInput.
+- SubnetCalculator.
+- SubnetAllocationLab.
+- TopologyBuilder.
+- MissionBriefing.
+- ChallengePanel.
+- FeedbackPanel.
+- XPNotification.
+- AchievementCard.
+- ProgressTracker.
+
+Use SVG or HTML-based elements for network visualisation.
+
+Where applicable, support:
+- Clicking devices.
+- Dragging nodes.
+- Creating connections.
+- Removing connections.
+- Selecting devices.
+- Editing configurations.
+- Running simulations.
+- Inspecting results.
+- Resetting individual labs.
+
+Ensure that simulations respond to student actions and validate the actual state of the simulation.
+
+Do not create controls that appear interactive but do nothing.
+
+## 9. MISSION GAMEPLAY SYSTEM
+
+Implement:
+
+### XP system
+Award XP for:
+- Completing lessons.
+- Completing practical tasks.
+- Passing assessments.
+- Solving optional challenges.
+
+Avoid awarding unlimited XP for repeatedly clicking the same action.
+
+### Mission progression
+- Mission 1 is initially available.
+- Later missions unlock sequentially.
+- Completed missions remain accessible.
+- A student can revisit lessons and labs.
+
+### Difficulty
+Use:
+- Beginner.
+- Intermediate.
+- Advanced.
+
+### Hints
+Provide optional hints for difficult challenges.
+
+Students should be able to attempt the challenge before revealing a hint.
+
+### Feedback
+Use meaningful feedback.
+
+Do not simply say:
+"Wrong answer."
+
+Explain why the answer is incorrect and how the student can reason towards the correct solution.
+
+### Final certificate
+Create a browser-generated completion certificate when all 13 missions are successfully completed.
+
+The certificate should include:
+- Project Network Zero.
+- Student nickname.
+- Completion date.
+- Missions completed.
+- Total XP.
+- Course completion statement.
+
+Allow printing or saving through the browser print dialog.
+
+Clearly label it as a self-generated learning certificate, not an accredited qualification.
+
+## 10. EDUCATIONAL CONTENT QUALITY
+
+This is an engineering education platform.
+
+Technical correctness is mandatory.
+
+Use standard networking terminology.
+
+Where applicable, align explanations with accepted networking standards and established references such as:
+
+- Cisco Networking Academy educational materials.
+- Computer Networking: A Top-Down Approach by Kurose and Ross.
+- Computer Networks by Andrew S. Tanenbaum and David Wetherall.
+- RFC 791 for IPv4.
+- RFC 1918 for private IPv4 addressing.
+- RFC 8200 for IPv6.
+- IEEE 802 networking standards where relevant.
+
+Do not invent citations or claim that the application is officially affiliated with these organisations or authors.
+
+Explain concepts at an engineering undergraduate level.
+
+Every important technical topic must have sufficient explanation.
+
+Do not reduce the course to simple quizzes.
+
+## 11. USER INTERFACE REQUIREMENTS
+
+Include:
+
+- Sidebar navigation on desktop.
+- Mobile-friendly navigation.
+- Top status bar.
+- Mission progress indicators.
+- XP display.
+- Breadcrumbs.
+- Lesson navigation.
+- Previous and next buttons.
+- Expandable explanation panels.
+- Interactive diagrams.
+- Clear success and error states.
+- Accessible forms.
+- Keyboard navigation.
+- Responsive tables.
+- Readable mathematical notation.
+
+Provide:
+- Dark theme as the primary theme.
+- Optional light theme if practical.
+- Consistent spacing.
+- Consistent buttons.
+- Consistent icons.
+- Clear loading and empty states.
+
+## 12. LOCAL STORAGE AND OFFLINE BEHAVIOUR
+
+The application must not depend on a backend.
+
+Store progress in LocalStorage.
+
+Implement:
+- Save progress automatically.
+- Restore progress on reload.
+- Save mission status.
+- Save XP and badges.
+- Save the current theme.
+- Reset all progress with confirmation.
+
+Do not store sensitive personal information.
+
+The application should work without network access after its local files and dependencies have been installed, except for any optional external resources explicitly used.
+
+## 13. CODE QUALITY AND PROJECT ORGANISATION
+
+Use a modular and maintainable architecture.
+
+Suggested structure:
+
+src/
+  components/
+    layout/
+    dashboard/
+    missions/
+    lessons/
+    simulations/
+    assessments/
+    achievements/
+    shared/
+
+  data/
+    missions/
+    lessons/
+    challenges/
+    achievements/
+
+  pages/
+    LandingPage
+    DashboardPage
+    MissionPage
+    LearningPage
+    LabPage
+    AssessmentPage
+    AchievementsPage
+
+  simulations/
+    topology/
+    devices/
+    protocols/
+    packet/
+    ipv4/
+    subnetting/
+    ipv6/
+
+  hooks/
+  services/
+  utils/
+  styles/
+
+  App.tsx
+  main.tsx
+
+Keep content data separate from the UI.
+
+Create reusable components.
+
+Use TypeScript types for mission data, lessons, challenge configurations, simulation states, and student progress.
+
+Avoid:
+- One enormous component.
+- Repeated hardcoded UI.
+- Unnecessary dependencies.
+- Broken navigation.
+- Placeholder buttons.
+- Fake progress.
+- Nonfunctional simulators.
+- Console errors.
+- Inaccurate calculations.
+
+## 14. TESTING AND VALIDATION
+
+Before declaring the project complete:
+
+1. Install dependencies.
+2. Run the development server.
+3. Run the production build.
+4. Fix all build errors.
+5. Check all 13 missions.
+6. Test every navigation route.
+7. Test every interactive lab.
+8. Test all assessment answers.
+9. Test mission unlocking.
+10. Test XP calculation.
+11. Test LocalStorage persistence.
+12. Test page reload behaviour.
+13. Test mobile responsiveness.
+14. Test empty and invalid inputs.
+15. Test subnet calculations with known reference cases.
+16. Test IPv4 validation.
+17. Test IPv6 parsing and formatting.
+18. Check browser console errors.
+19. Verify that no required feature is only a visual placeholder.
+
+For network simulations, clearly distinguish simplified teaching models from actual packet-level network implementations.
+
+The application does not need to transmit real network packets. It should simulate networking behaviour accurately enough for the intended learning objectives.
+
+## 15. DELIVERY REQUIREMENTS
+
+Deliver a complete working project.
+
+Provide:
+
+1. Complete source code.
+2. All required frontend files.
+3. All 13 mission contents.
+4. All 13 mission briefings.
+5. Interactive practical labs.
+6. Assessment questions.
+7. Answer validation.
+8. Progress tracking.
+9. XP and achievement system.
+10. Responsive interface.
+11. Setup instructions.
+12. Build instructions.
+13. Deployment instructions.
+
+The project must be suitable for static hosting.
+
+Explain how to run it locally.
+
+If your environment supports file creation, create the actual project files rather than just displaying code snippets.
+
+If you are operating in an agentic coding environment, implement the application directly in the workspace and verify the production build.
+
+Do not stop after creating a homepage or dashboard.
+
+Do not deliver only a plan, architecture, wireframe, or demonstration.
+
+## 16. DEVELOPMENT STRATEGY
+
+Build the application in stages, but keep working towards the complete final product.
+
+Stage 1: Establish the project and visual design system.
+
+Stage 2: Implement navigation, dashboard, and mission progression.
+
+Stage 3: Create the complete story and learning content for all 13 missions.
+
+Stage 4: Implement the first interactive labs.
+
+Stage 5: Implement the remaining interactive simulations.
+
+Stage 6: Implement assessments, XP, achievements, and persistence.
+
+Stage 7: Complete the final mission and certificate.
+
+Stage 8: Test all functionality and produce the final build.
+
+If you encounter response-length limitations, continue implementing the remaining files and functionality without replacing them with placeholders.
+
+Keep a clear record of what is implemented and what remains.
+
+## 17. ACCEPTANCE CRITERIA
+
+The application is considered complete only if:
+
+- All 13 syllabus topics are represented.
+- Every mission has its own story.
+- Every mission has relevant learning content.
+- Every mission has an interactive practical activity.
+- Every mission has an assessment.
+- Students receive meaningful feedback.
+- Progress is saved locally.
+- Mission unlocking works.
+- XP and achievements work.
+- The final challenge works.
+- The website is responsive.
+- The application builds successfully.
+- No backend is required.
+- There are no fake interactive controls.
+- The educational content is technically accurate.
+
+## 18. FINAL PRODUCT VISION
+
+Imagine a student opening PROJECT NETWORK ZERO.
+
+Instead of seeing a boring chapter heading, they see:
+
+"Welcome to NexaTech. Your first assignment is waiting."
+
+They enter the company.
+
+They investigate the networking issue.
+
+They learn the relevant theory.
+
+They configure devices.
+
+They inspect network traffic.
+
+They calculate IP addresses.
+
+They divide networks into subnets.
+
+They solve technical problems.
+
+They gradually become responsible for designing the company's entire network.
+
+At the end, they have not merely memorised networking definitions. They have practised applying the concepts in realistic simulated engineering situations.
+
+THAT is the learning experience I want you to build.
+
+Start by inspecting your development environment and creating the actual application.
+
+Prioritise a complete, functional educational experience over superficial visual effects.
+
+Do not ask me to approve every small development step. Make sensible engineering and design decisions independently and continue until the acceptance criteria are met.
