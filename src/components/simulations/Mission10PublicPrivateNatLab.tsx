@@ -54,13 +54,13 @@ export const Mission10PublicPrivateNatLab: React.FC<Props> = ({ onComplete, isCo
   return (
     <div className="space-y-5">
       {/* NAT Gateway Simulator */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-4">
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Part 1: Gateway PAT / NAT Translation Simulator
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Select an internal RFC 1918 host and send an HTTPS request through NexaTech’s NAT gateway (203.0.113.14).
             </p>
           </div>
@@ -76,7 +76,7 @@ export const Mission10PublicPrivateNatLab: React.FC<Props> = ({ onComplete, isCo
             aria-label="Internal private host"
             value={selectedClient}
             onChange={(e) => setSelectedClient(e.target.value)}
-            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-mono text-slate-900 dark:text-slate-100"
+            className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-xs font-mono text-zinc-900 dark:text-zinc-100"
           >
             <option value="192.168.10.25:51402">Laptop-A (192.168.10.25:51402)</option>
             <option value="10.20.4.18:52910">Build-Srv (10.20.4.18:52910)</option>
@@ -85,33 +85,33 @@ export const Mission10PublicPrivateNatLab: React.FC<Props> = ({ onComplete, isCo
           <button
             type="button"
             onClick={handleSimulateNat}
-            className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold whitespace-nowrap"
+            className="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold whitespace-nowrap"
           >
             Translate Outbound Session via NAT
           </button>
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+        <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-900 text-slate-500">
+            <thead className="bg-zinc-50 dark:bg-zinc-900 text-zinc-500">
               <tr>
                 <th className="px-3 py-2 font-medium">Inside Local (Private)</th>
                 <th className="px-3 py-2 font-medium">Inside Global (Public NAT)</th>
                 <th className="px-3 py-2 font-medium">Destination (Public Internet)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+            <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 font-mono">
               {natLog.length === 0 ? (
                 <tr>
-                  <td colSpan={3} className="px-3 py-3 text-center font-sans text-slate-500">
+                  <td colSpan={3} className="px-3 py-3 text-center font-sans text-zinc-500">
                     Click &ldquo;Translate Outbound Session via NAT&rdquo; to inspect active PAT table mappings.
                   </td>
                 </tr>
               ) : (
                 natLog.map((entry, idx) => (
-                  <tr key={idx} className="text-slate-700 dark:text-slate-200">
+                  <tr key={idx} className="text-zinc-700 dark:text-zinc-200">
                     <td className="px-3 py-2 text-emerald-600 dark:text-emerald-400">{entry.internal}</td>
-                    <td className="px-3 py-2 text-sky-600 dark:text-sky-400">{entry.translated}</td>
+                    <td className="px-3 py-2 text-zinc-900 dark:text-zinc-100">{entry.translated}</td>
                     <td className="px-3 py-2">{entry.external}</td>
                   </tr>
                 ))
@@ -122,12 +122,12 @@ export const Mission10PublicPrivateNatLab: React.FC<Props> = ({ onComplete, isCo
       </div>
 
       {/* Classification Challenge */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-4">
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
             Part 2: RFC 1918 Private vs. Public Address Audit
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
             Classify each address carefully—watch out for boundary addresses near 172.16.0.0/12.
           </p>
         </div>
@@ -140,14 +140,14 @@ export const Mission10PublicPrivateNatLab: React.FC<Props> = ({ onComplete, isCo
             return (
               <div
                 key={s.ip}
-                className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 p-3.5 space-y-2"
+                className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-3.5 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <div className="font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <div className="font-mono text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                       {s.ip}
                     </div>
-                    <div className="text-xs text-slate-500">{s.device}</div>
+                    <div className="text-xs text-zinc-500">{s.device}</div>
                   </div>
                   <div className="flex items-center gap-1.5">
                     {(['Private', 'Public'] as const).map((opt) => (
@@ -160,8 +160,8 @@ export const Mission10PublicPrivateNatLab: React.FC<Props> = ({ onComplete, isCo
                         }}
                         className={`px-3 py-1.5 rounded-md border text-xs font-medium transition-colors whitespace-nowrap ${
                           picked === opt
-                            ? 'border-sky-500 bg-sky-500/15 text-sky-600 dark:text-sky-300'
-                            : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                            ? 'border-zinc-900 bg-zinc-100 text-zinc-900 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100'
+                            : 'border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400'
                         }`}
                       >
                         {opt}
@@ -204,7 +204,7 @@ export const Mission10PublicPrivateNatLab: React.FC<Props> = ({ onComplete, isCo
           type="button"
           onClick={handleVerify}
           disabled={!allAnswered}
-          className="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors whitespace-nowrap"
+          className="px-5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 disabled:opacity-45 disabled:cursor-not-allowed text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap"
         >
           Verify Classification & NAT Audit
         </button>

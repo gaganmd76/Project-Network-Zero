@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Layers, Network, Shield, Terminal } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { MISSIONS } from '../data/missions';
 import { StudentProgress } from '../types/network';
 import { NetworkCanvas, NetworkConnection, NetworkNode } from '../components/shared/NetworkSvgPrimitives';
@@ -24,78 +24,70 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     MISSIONS.find((m) => !progress.completedMissionIds.includes(m.id))?.id ?? 1;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#070B14] text-slate-900 dark:text-slate-100">
-      {/* Strict 3-Zone Top Bar */}
-      <header className="border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#0B1120]/90 backdrop-blur">
-        <div className="max-w-7xl mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
+      {/* Top Bar */}
+      <header className="border-b border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/90 backdrop-blur">
+        <div className="max-w-6xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between gap-6">
           <button
             type="button"
             onClick={() => navigate('#/')}
-            className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0"
+            className="font-display text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100 whitespace-nowrap shrink-0"
           >
             Project Network Zero
           </button>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">
             <button
               type="button"
               onClick={() => navigate('#/dashboard')}
-              className="hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors whitespace-nowrap"
             >
               Dashboard
             </button>
             <button
               type="button"
               onClick={() => navigate('#/missions')}
-              className="hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors whitespace-nowrap"
             >
               Missions
             </button>
             <button
               type="button"
               onClick={() => navigate('#/achievements')}
-              className="hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors whitespace-nowrap"
             >
-              Achievements
+              Badges
             </button>
-            <a
-              href="#curriculum"
-              className="hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap shrink-0"
-            >
-              Curriculum
-            </a>
           </nav>
 
-          <div className="shrink-0">
-            <button
-              type="button"
-              onClick={() => navigate(hasStarted ? '#/dashboard' : `#/mission/${nextMissionId}`)}
-              className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
-            >
-              {hasStarted ? 'Open Command Center' : 'Start Learning'}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => navigate(hasStarted ? '#/dashboard' : `#/mission/${nextMissionId}`)}
+            className="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+          >
+            {hasStarted ? 'Dashboard' : 'Start Learning'}
+          </button>
         </div>
       </header>
 
-      {/* Hero Split */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-            <div className="text-xs font-medium text-sky-600 dark:text-sky-400">
-              NexaTech Junior Network Engineer Program · 13 Interactive Missions · Browser-Local
+      {/* Hero */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6 space-y-5">
+            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              13 Interactive Networking Labs
             </div>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50 text-balance leading-[1.12]">
-              Learn Networking. Complete Missions. Become the Engineer.
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.12]">
+              Learn Networking by Fixing Real Outages.
             </h1>
-            <p className="text-base text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
-              Welcome to NexaTech. Your first assignment is waiting. Step into a growing engineering company—solve real outages, wire topologies, inspect live frames, calculate VLSM subnets, and deploy dual-stack IPv6 inside browser-based interactive labs.
+            <p className="text-base text-zinc-600 dark:text-zinc-400 max-w-lg leading-relaxed">
+              Wire topologies, inspect packets, calculate VLSM subnets, and deploy IPv6 directly in your browser.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => navigate(hasStarted ? `#/mission/${nextMissionId}` : '#/mission/1')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 <span>
                   {hasStarted
@@ -106,31 +98,33 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-              {hasStarted && (
+              {hasStarted ? (
                 <button
                   type="button"
                   onClick={onRequestNewSession}
-                  className="px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors whitespace-nowrap"
+                  className="px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:border-zinc-500 text-zinc-800 dark:text-zinc-200 text-sm font-semibold transition-colors whitespace-nowrap"
                 >
-                  New Student? Start Fresh
+                  New Student
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => navigate('#/missions')}
+                  className="px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:border-zinc-500 text-zinc-800 dark:text-zinc-200 text-sm font-medium transition-colors whitespace-nowrap"
+                >
+                  View Syllabus
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() => navigate('#/missions')}
-                className="px-5 py-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-slate-400 text-slate-800 dark:text-slate-200 text-sm font-medium transition-colors whitespace-nowrap"
-              >
-                View All 13 Missions
-              </button>
             </div>
+
             {allProfiles.length > 1 && (
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                <span>Active local session:</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                <span>Session:</span>
                 <select
                   aria-label="Switch local student profile"
                   value={progress.id}
                   onChange={(e) => onSwitchProfile(e.target.value)}
-                  className="rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs text-slate-900 dark:text-slate-100"
+                  className="rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2.5 py-1 text-xs text-zinc-900 dark:text-zinc-100"
                 >
                   {allProfiles.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -140,22 +134,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </select>
               </div>
             )}
-            <div className="text-xs text-slate-500 dark:text-slate-400 pt-1">
-              100% client-side interactive simulations · Individual sessions saved locally per browser
-            </div>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col justify-center">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 space-y-3">
-              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                <span className="font-medium text-slate-900 dark:text-slate-100">
-                  NexaTech Production Topology Target
+          <div className="lg:col-span-6">
+            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2.5">
+              <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+                <span className="font-medium text-zinc-900 dark:text-zinc-100">
+                  NexaTech Network Target
                 </span>
-                <span className="font-mono">HQ + London WAN + IPv6</span>
+                <span className="font-mono">HQ · WAN · IPv6</span>
               </div>
               <NetworkCanvas
                 width={640}
-                height={310}
+                height={300}
                 ariaLabel="Overview diagram of NexaTech corporate network architecture"
               >
                 <NetworkConnection x1={120} y1={85} x2={280} y2={155} label="VLAN 10 · /26" status="animated" />
@@ -165,7 +156,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <NetworkConnection x1={440} y1={155} x2={555} y2={230} label="WAN MPLS" status="animated" />
 
                 <NetworkNode node={{ id: 'eng', label: 'Engineering', sublabel: '60 Hosts', type: 'pc', x: 110, y: 85, status: 'healthy' }} />
-                <NetworkNode node={{ id: 'fin', label: 'Servers & Fin', sublabel: 'Core LAN', type: 'server', x: 110, y: 230, status: 'healthy' }} />
+                <NetworkNode node={{ id: 'fin', label: 'Servers', sublabel: 'Core LAN', type: 'server', x: 110, y: 230, status: 'healthy' }} />
                 <NetworkNode node={{ id: 'sw', label: 'Core Switch', sublabel: 'CAM Table', type: 'switch', x: 280, y: 155, status: 'healthy' }} />
                 <NetworkNode node={{ id: 'rtr', label: 'Edge Router', sublabel: '203.0.113.14', type: 'router', x: 440, y: 155, status: 'healthy' }} />
                 <NetworkNode node={{ id: 'inet', label: 'IPv6 / Cloud', sublabel: '2001:db8::/32', type: 'cloud', x: 560, y: 85, status: 'healthy' }} />
@@ -175,97 +166,43 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </div>
 
-        {/* Full-Width 4-Column KPI Strip */}
-        <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 border-y border-slate-200 dark:border-slate-800 py-6">
+        {/* Clean 4-Metric Strip */}
+        <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 border-y border-zinc-200 dark:border-zinc-800 py-5">
           <div>
-            <div className="text-2xl font-display font-bold tabular-nums text-slate-900 dark:text-slate-50">13 Missions</div>
-            <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sequential syllabus progression</div>
+            <div className="text-xl font-display font-bold tabular-nums">13</div>
+            <div className="text-xs text-zinc-500 dark:text-zinc-400">Missions</div>
           </div>
           <div>
-            <div className="text-2xl font-display font-bold tabular-nums text-slate-900 dark:text-slate-50">13 Interactive Labs</div>
-            <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Topology, CAM, packet & VLSM tools</div>
+            <div className="text-xl font-display font-bold tabular-nums">13</div>
+            <div className="text-xs text-zinc-500 dark:text-zinc-400">Interactive Labs</div>
           </div>
           <div>
-            <div className="text-2xl font-display font-bold tabular-nums text-slate-900 dark:text-slate-50">12 Badges</div>
-            <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Earned from verified engineering tasks</div>
+            <div className="text-xl font-display font-bold tabular-nums">12</div>
+            <div className="text-xs text-zinc-500 dark:text-zinc-400">Skill Badges</div>
           </div>
           <div>
-            <div className="text-2xl font-display font-bold tabular-nums text-slate-900 dark:text-slate-50">0 Dependencies</div>
-            <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Static client-side learning environment</div>
+            <div className="text-xl font-display font-bold tabular-nums">100%</div>
+            <div className="text-xs text-zinc-500 dark:text-zinc-400">Browser-Based</div>
           </div>
         </div>
       </section>
 
-      {/* Learning Objectives & Architecture */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-        <div className="max-w-2xl space-y-2">
-          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-50">
-            Engineering Practice Beyond Memorization
+      {/* Compact Curriculum List */}
+      <section id="curriculum" className="max-w-6xl mx-auto px-4 sm:px-6 pb-14 space-y-5">
+        <div className="flex items-center justify-between gap-4">
+          <h2 className="font-display text-xl font-bold text-zinc-900 dark:text-zinc-50">
+            Curriculum Roadmap
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Every mission pairs NexaTech operational incidents with undergraduate-level technical theory, visual diagrams, and interactive labs.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            {
-              icon: Network,
-              title: 'Physical & Topology Design',
-              desc: 'Wire nodes, test Star/Mesh/Ring resilience, and place Switches, Routers, Modems, and Access Points accurately.',
-            },
-            {
-              icon: Layers,
-              title: 'Protocol Stacks & PDUs',
-              desc: 'Trace OSI and TCP/IP layers, animate encapsulation headers and FCS trailers, and inspect wire captures.',
-            },
-            {
-              icon: Terminal,
-              title: 'IPv4, NAT & VLSM Subnetting',
-              desc: 'Convert binary octets, audit RFC 1918 vs. Public NAT boundaries, and allocate zero-overlap department subnets.',
-            },
-            {
-              icon: Shield,
-              title: '128-Bit IPv6 Architecture',
-              desc: 'Compress and expand hextets per RFC 5952, classify Global Unicast and Link-Local types, and graduate.',
-            },
-          ].map((card) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={card.title}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-2.5"
-              >
-                <Icon className="w-5 h-5 text-sky-500" />
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{card.title}</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Complete 13-Mission Syllabus Overview */}
-      <section id="curriculum" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-1">
-            <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-50">
-              13-Mission Syllabus Roadmap
-            </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
-              Complete missions sequentially to unlock NexaTech’s full enterprise network upgrade.
-            </p>
-          </div>
           <button
             type="button"
             onClick={() => navigate('#/missions')}
-            className="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap"
+            className="text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:underline whitespace-nowrap"
           >
-            Open Interactive Mission Map →
+            Open Mission Map →
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {MISSIONS.map((m) => {
             const done = progress.completedMissionIds.includes(m.id);
             const unlocked = progress.unlockedMissionIds.includes(m.id);
@@ -274,29 +211,30 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 key={m.id}
                 type="button"
                 onClick={() => navigate(unlocked ? `#/mission/${m.id}` : '#/missions')}
-                className="text-left rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] hover:border-sky-500/50 p-4 space-y-2 transition-colors"
+                className="text-left rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-600 px-4 py-3.5 transition-colors"
               >
-                <div className="flex items-center justify-between text-xs text-slate-500">
-                  <span className="font-mono font-semibold text-sky-600 dark:text-sky-400">
-                    {m.code} · {m.difficulty}
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-mono font-semibold text-zinc-500 dark:text-zinc-400">
+                    {m.code}
                   </span>
-                  {done && <CheckCircle2 className="w-4 h-4 text-emerald-500" />}
+                  {done && <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />}
                 </div>
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{m.title}</h3>
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">{m.topic}</div>
-                <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                  {m.summary}
-                </p>
+                <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mt-1 truncate">
+                  {m.title}
+                </div>
+                <div className="text-xs text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
+                  {m.topic}
+                </div>
               </button>
             );
           })}
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 dark:border-slate-800 py-8 mt-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <span>Project Network Zero · Completely developed by Code n Co (Cyber Security)</span>
-          <span>Progress is stored locally in your browser (not synced across devices).</span>
+      <footer className="border-t border-zinc-200 dark:border-zinc-800 py-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+          <span>Project Network Zero · Developed by Code n Co (Cyber Security)</span>
+          <span>Saved locally in browser</span>
         </div>
       </footer>
     </div>

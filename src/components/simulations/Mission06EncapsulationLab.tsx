@@ -153,7 +153,7 @@ const BLOCK_STYLES: Record<string, string> = {
   TCP: 'border-cyan-400 bg-cyan-500/20 text-cyan-200',
   DATA: 'border-emerald-400 bg-emerald-500/20 text-emerald-200',
   FCS: 'border-amber-400 bg-amber-500/20 text-amber-200',
-  BITS: 'border-slate-500 bg-slate-800 text-sky-300',
+  BITS: 'border-zinc-500 bg-zinc-800 text-sky-300',
 };
 
 const BLOCK_LABELS: Record<string, string> = {
@@ -185,13 +185,13 @@ export const Mission06EncapsulationLab: React.FC<Props> = ({ onComplete, isCompl
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-4">
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-mono text-sky-600 dark:text-sky-400">
+            <div className="text-xs font-mono text-zinc-900 dark:text-zinc-100">
               Step {stepIdx + 1} of {STEPS.length} · {current.side} · {current.layer}
             </div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mt-0.5">
+            <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 mt-0.5">
               PDU State: {current.pduName}
             </h3>
           </div>
@@ -203,7 +203,7 @@ export const Mission06EncapsulationLab: React.FC<Props> = ({ onComplete, isCompl
         </div>
 
         {/* Visual PDU Stack */}
-        <div className="rounded-xl border border-slate-800 bg-slate-950 p-5">
+        <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-5">
           <div className="flex flex-wrap items-center justify-center gap-2 min-h-[76px]">
             {current.headersVisible.map((block, i) => (
               <div
@@ -216,19 +216,19 @@ export const Mission06EncapsulationLab: React.FC<Props> = ({ onComplete, isCompl
           </div>
         </div>
 
-        <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
           {current.action}
         </p>
 
-        <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-4">
-          <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 mb-2">
+        <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-4">
+          <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
             {current.inspectedField.title}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             {current.inspectedField.fields.map(([k, v]) => (
               <div key={k} className="space-y-0.5">
-                <div className="text-slate-500">{k}</div>
-                <div className="font-mono text-slate-900 dark:text-slate-200">{v}</div>
+                <div className="text-zinc-500">{k}</div>
+                <div className="font-mono text-zinc-900 dark:text-zinc-200">{v}</div>
               </div>
             ))}
           </div>
@@ -240,7 +240,7 @@ export const Mission06EncapsulationLab: React.FC<Props> = ({ onComplete, isCompl
               type="button"
               onClick={() => goToStep(stepIdx - 1)}
               disabled={stepIdx === 0}
-              className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 disabled:opacity-40 text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap"
+              className="px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 disabled:opacity-40 text-xs font-medium text-zinc-700 dark:text-zinc-200 whitespace-nowrap"
             >
               Previous Step
             </button>
@@ -248,19 +248,19 @@ export const Mission06EncapsulationLab: React.FC<Props> = ({ onComplete, isCompl
               type="button"
               onClick={() => goToStep(stepIdx + 1)}
               disabled={stepIdx === STEPS.length - 1}
-              className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-40 text-white text-xs font-semibold whitespace-nowrap"
+              className="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 disabled:opacity-40 text-white dark:text-zinc-950 text-xs font-semibold whitespace-nowrap"
             >
               Next Step
             </button>
             <button
               type="button"
               onClick={() => goToStep(0)}
-              className="px-3 py-2 rounded-lg text-xs text-slate-500 hover:text-slate-300 whitespace-nowrap"
+              className="px-3 py-2 rounded-lg text-xs text-zinc-500 hover:text-zinc-300 whitespace-nowrap"
             >
               Restart
             </button>
           </div>
-          <span className="text-xs font-mono tabular-nums text-slate-500">
+          <span className="text-xs font-mono tabular-nums text-zinc-500">
             Stages Inspected: {visitedSteps.length}/{STEPS.length}
           </span>
         </div>

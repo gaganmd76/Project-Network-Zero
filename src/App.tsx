@@ -218,50 +218,6 @@ export default function App() {
     };
   };
 
-  const handleCompleteLab = (missionId: number) => {
-    const mission = getMissionById(missionId);
-    if (!mission) return;
-
-    updateActiveProgress((prev) => {
-      const rec =
-        prev.missionRecords[missionId] ??
-        createEmptyMissionRecord(mission.assessment.length);
-      if (rec.labCompleted && rec.awardedLabXp) return prev;
-
-      const gainedXp = rec.awardedLabXp ? 0 : mission.xpReward.lab;
-      const nextRec = {
-        ...rec,
-        labCompleted: true,
-        awardedLabXp: true,
-      };
-
-      let draft: StudentProgress = {
-        ...prev,
-        totalXp: prev.totalXp + gainedXp,
-        missionRecords: { ...prev.missionRecords, [missionId]: nextRec },
-        recentActivity:
-          gainedXp > 0
-            ? [
-                {
-                  id: `lab-${missionId}-${Date.now()}`,
-                  timestamp: new Date().toISOString(),
-                  message: `Passed ${mission.code} Practical Lab: ${mission.labTitle}`,
-                  xpEarned: gainedXp,
-                },
-                ...prev.recentActivity,
-              ].slice(0, 15)
-            : prev.recentActivity,
-      };
-
-      draft = finalizeMissionCompletion(draft, missionId);
-      const ach = evaluateAchievements(draft);
-      if (gainedXp > 0) {
-        showToast(`${mission.code} Practical Lab verified`, gainedXp);
-      }
-      return ach.updated;
-    });
-  };
-
   const handleSubmitAssessment = (
     missionId: number,
     score: number,
@@ -274,14 +230,18 @@ export default function App() {
 
     updateActiveProgress((prev) => {
       const rec = prev.missionRecords[missionId] ?? createEmptyMissionRecord(total);
-      const gainedXp =
+      const gainedLabXp = passed && !rec.awardedLabXp ? mission.xpReward.lab : 0;
+      const gainedAssessXp =
         passed && !rec.awardedAssessmentXp ? mission.xpReward.assessment : 0;
+      const gainedXp = gainedLabXp + gainedAssessXp;
 
       const nextRec = {
         ...rec,
         attempts: rec.attempts + 1,
         bestScore: Math.max(rec.bestScore, score),
         totalQuestions: total,
+        labCompleted: rec.labCompleted || passed,
+        awardedLabXp: rec.awardedLabXp || passed,
         assessmentPassed: rec.assessmentPassed || passed,
         awardedAssessmentXp: rec.awardedAssessmentXp || passed,
       };
@@ -295,8 +255,8 @@ export default function App() {
             id: `assess-${missionId}-${Date.now()}`,
             timestamp: new Date().toISOString(),
             message: passed
-              ? `Passed ${mission.code} Assessment (${score}/${total})`
-              : `Attempted ${mission.code} Assessment (${score}/${total})`,
+              ? `Completed ${mission.code} Scenario Task (${score}/${total})`
+              : `Attempted ${mission.code} Scenario Task (${score}/${total})`,
             xpEarned: gainedXp,
           },
           ...prev.recentActivity,
@@ -306,7 +266,7 @@ export default function App() {
       draft = finalizeMissionCompletion(draft, missionId);
       const ach = evaluateAchievements(draft);
       if (gainedXp > 0) {
-        showToast(`${mission.code} Assessment passed`, gainedXp);
+        showToast(`${mission.code} Task completed`, gainedXp);
       }
       return ach.updated;
     });
@@ -323,23 +283,23 @@ export default function App() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="new-session-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/70 p-4"
     >
       <form
         onSubmit={handleCreateNewSession}
-        className="max-w-md w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 space-y-4 shadow-xl"
+        className="max-w-md w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-4 shadow-xl"
       >
         <h2
           id="new-session-title"
-          className="font-display text-lg font-bold text-slate-900 dark:text-slate-100"
+          className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100"
         >
           Start New Student Session
         </h2>
-        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
           Creates an isolated local profile starting fresh from Mission 01 (0 XP). Existing student profiles and completed certificates stay safely saved in this browser.
         </p>
         <label className="block space-y-1.5 text-xs">
-          <span className="font-medium text-slate-700 dark:text-slate-300">
+          <span className="font-medium text-zinc-700 dark:text-zinc-300">
             New Student Name / Nickname
           </span>
           <input
@@ -349,7 +309,7 @@ export default function App() {
             placeholder={`Junior Engineer #${allProfiles.length + 1}`}
             value={newStudentName}
             onChange={(e) => setNewStudentName(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-slate-100"
+            className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 px-3 py-2 text-sm text-zinc-900 dark:text-zinc-100"
           />
         </label>
         <div className="flex items-center justify-end gap-2 pt-2">
@@ -359,13 +319,13 @@ export default function App() {
               setNewSessionOpen(false);
               setNewStudentName('');
             }}
-            className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200"
+            className="px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-medium text-zinc-700 dark:text-zinc-200"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold"
+            className="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold"
           >
             Start Fresh at Mission 01
           </button>
@@ -438,7 +398,6 @@ export default function App() {
         progress={progress}
         navigate={navigate}
         onCompleteLesson={handleCompleteLesson}
-        onCompleteLab={handleCompleteLab}
         onSubmitAssessment={handleSubmitAssessment}
       />
     );
@@ -472,23 +431,23 @@ export default function App() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="reset-dialog-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/70 p-4"
         >
-          <div className="max-w-md w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 space-y-4 shadow-xl">
+          <div className="max-w-md w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-4 shadow-xl">
             <h2
               id="reset-dialog-title"
-              className="font-display text-lg font-bold text-slate-900 dark:text-slate-100"
+              className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100"
             >
               Reset Current Student Progress?
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              This resets XP, completed lessons, labs, unlocked missions, and earned badges for <span className="font-semibold">{progress.nickname}</span> only. Other saved local student sessions remain untouched.
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              This resets XP, completed lessons, labs, unlocked missions, and earned badges for <span className="font-semibold text-zinc-900 dark:text-zinc-100">{progress.nickname}</span> only. Other saved local student sessions remain untouched.
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setConfirmResetOpen(false)}
-                className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200"
+                className="px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-medium text-zinc-700 dark:text-zinc-200"
               >
                 Cancel
               </button>

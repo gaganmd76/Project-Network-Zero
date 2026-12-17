@@ -138,9 +138,9 @@ export const Mission07PacketInspectorLab: React.FC<Props> = ({ onComplete, isCom
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+        <div className="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
             NexaTech Live Wire Capture Log
           </h3>
           {isCompleted && (
@@ -151,7 +151,7 @@ export const Mission07PacketInspectorLab: React.FC<Props> = ({ onComplete, isCom
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-900/80 text-slate-500 border-b border-slate-200 dark:border-slate-800">
+            <thead className="bg-zinc-50 dark:bg-zinc-900/80 text-zinc-500 border-b border-zinc-200 dark:border-zinc-800">
               <tr>
                 <th className="px-3 py-2.5 font-medium">Frame</th>
                 <th className="px-3 py-2.5 font-medium">Time (s)</th>
@@ -161,7 +161,7 @@ export const Mission07PacketInspectorLab: React.FC<Props> = ({ onComplete, isCom
                 <th className="px-3 py-2.5 font-medium">Summary</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+            <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
               {CAPTURE_LOG.map((row) => {
                 const active = row.id === selectedId;
                 return (
@@ -170,15 +170,15 @@ export const Mission07PacketInspectorLab: React.FC<Props> = ({ onComplete, isCom
                     onClick={() => setSelectedId(row.id)}
                     className={`cursor-pointer transition-colors ${
                       active
-                        ? 'bg-sky-500/12 text-slate-900 dark:text-slate-100'
-                        : 'hover:bg-slate-50 dark:hover:bg-slate-900/50 text-slate-700 dark:text-slate-300'
+                        ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 font-medium'
+                        : 'hover:bg-zinc-50 dark:hover:bg-zinc-900/50 text-zinc-700 dark:text-zinc-300'
                     }`}
                   >
                     <td className="px-3 py-2.5 font-mono font-semibold tabular-nums">#{row.id}</td>
                     <td className="px-3 py-2.5 font-mono tabular-nums">{row.time}</td>
                     <td className="px-3 py-2.5 font-mono">{row.srcIp}</td>
                     <td className="px-3 py-2.5 font-mono">{row.dstIp}</td>
-                    <td className="px-3 py-2.5 font-mono text-sky-600 dark:text-sky-400">{row.l4Type}</td>
+                    <td className="px-3 py-2.5 font-mono text-zinc-900 dark:text-zinc-100">{row.l4Type}</td>
                     <td className="px-3 py-2.5">{row.summary}</td>
                   </tr>
                 );
@@ -190,41 +190,41 @@ export const Mission07PacketInspectorLab: React.FC<Props> = ({ onComplete, isCom
 
       {/* Header Inspector */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 space-y-2 text-xs">
-          <div className="font-semibold text-sky-600 dark:text-sky-400">Layer 2 · Ethernet II Frame</div>
-          <div><span className="text-slate-500">Src MAC:</span> <span className="font-mono">{selected.srcMac}</span></div>
-          <div><span className="text-slate-500">Dst MAC:</span> <span className="font-mono">{selected.dstMac}</span></div>
-          <div><span className="text-slate-500">EtherType:</span> <span className="font-mono">{selected.etherType}</span></div>
+        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2 text-xs">
+          <div className="font-semibold text-zinc-900 dark:text-zinc-100">Layer 2 · Ethernet II Frame</div>
+          <div><span className="text-zinc-500">Src MAC:</span> <span className="font-mono">{selected.srcMac}</span></div>
+          <div><span className="text-zinc-500">Dst MAC:</span> <span className="font-mono">{selected.dstMac}</span></div>
+          <div><span className="text-zinc-500">EtherType:</span> <span className="font-mono">{selected.etherType}</span></div>
         </div>
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 space-y-2 text-xs">
+        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2 text-xs">
           <div className="font-semibold text-indigo-600 dark:text-indigo-400">Layer 3 · IPv4 Packet</div>
-          <div><span className="text-slate-500">Src IP:</span> <span className="font-mono">{selected.srcIp}</span></div>
-          <div><span className="text-slate-500">Dst IP:</span> <span className="font-mono">{selected.dstIp}</span></div>
-          <div><span className="text-slate-500">Protocol:</span> <span className="font-mono">{selected.ipProto}</span></div>
+          <div><span className="text-zinc-500">Src IP:</span> <span className="font-mono">{selected.srcIp}</span></div>
+          <div><span className="text-zinc-500">Dst IP:</span> <span className="font-mono">{selected.dstIp}</span></div>
+          <div><span className="text-zinc-500">Protocol:</span> <span className="font-mono">{selected.ipProto}</span></div>
         </div>
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 space-y-2 text-xs">
+        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2 text-xs">
           <div className="font-semibold text-emerald-600 dark:text-emerald-400">Layer 4 · {selected.l4Type}</div>
-          <div><span className="text-slate-500">Src Port:</span> <span className="font-mono">{selected.srcPort}</span></div>
-          <div><span className="text-slate-500">Dst Port:</span> <span className="font-mono">{selected.dstPort}</span></div>
-          <p className="text-slate-500 pt-1 leading-relaxed">{selected.detailNote}</p>
+          <div><span className="text-zinc-500">Src Port:</span> <span className="font-mono">{selected.srcPort}</span></div>
+          <div><span className="text-zinc-500">Dst Port:</span> <span className="font-mono">{selected.dstPort}</span></div>
+          <p className="text-zinc-500 pt-1 leading-relaxed">{selected.detailNote}</p>
         </div>
       </div>
 
       {/* Inspection Challenge */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-4">
-        <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
+        <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
           Packet Identification Challenge
         </h4>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div className="space-y-1.5">
-            <label htmlFor="m07-q1" className="block font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="m07-q1" className="block font-medium text-zinc-700 dark:text-zinc-300">
               1. Which captured frame carries a UDP Datagram?
             </label>
             <select
               id="m07-q1"
               value={q1}
               onChange={(e) => setQ1(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-slate-100"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-zinc-900 dark:text-zinc-100"
             >
               <option value="">Select frame...</option>
               <option value="101">Frame #101</option>
@@ -234,14 +234,14 @@ export const Mission07PacketInspectorLab: React.FC<Props> = ({ onComplete, isCom
             </select>
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="m07-q2" className="block font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="m07-q2" className="block font-medium text-zinc-700 dark:text-zinc-300">
               2. What EtherType identifies the ARP broadcast in #103?
             </label>
             <select
               id="m07-q2"
               value={q2}
               onChange={(e) => setQ2(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-slate-100"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-zinc-900 dark:text-zinc-100"
             >
               <option value="">Select EtherType...</option>
               <option value="0x0800">0x0800</option>
@@ -250,14 +250,14 @@ export const Mission07PacketInspectorLab: React.FC<Props> = ({ onComplete, isCom
             </select>
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="m07-q3" className="block font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="m07-q3" className="block font-medium text-zinc-700 dark:text-zinc-300">
               3. What Destination IP:Port receives the SSH TCP Segment (#104)?
             </label>
             <select
               id="m07-q3"
               value={q3}
               onChange={(e) => setQ3(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-slate-100"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-zinc-900 dark:text-zinc-100"
             >
               <option value="">Select target...</option>
               <option value="192.168.10.10:443">192.168.10.10:443</option>
@@ -278,7 +278,7 @@ export const Mission07PacketInspectorLab: React.FC<Props> = ({ onComplete, isCom
         <button
           type="button"
           onClick={handleCheckChallenge}
-          className="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+          className="px-5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap"
         >
           Verify Packet Audit
         </button>

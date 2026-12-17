@@ -206,9 +206,9 @@ export const Mission04HardwareLab: React.FC<Props> = ({ onComplete, isCompleted 
           )}
         </div>
 
-        <div className="lg:col-span-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-4">
+        <div className="lg:col-span-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Device Selector & Rack Slot
             </h3>
             {isCompleted && (
@@ -226,8 +226,8 @@ export const Mission04HardwareLab: React.FC<Props> = ({ onComplete, isCompleted 
                 onClick={() => setActiveSlot(s.id)}
                 className={`px-3 py-2 rounded-lg text-left border text-xs transition-colors ${
                   activeSlot === s.id
-                    ? 'border-sky-500 bg-sky-500/15 text-sky-600 dark:text-sky-300'
-                    : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                    ? 'border-zinc-900 bg-zinc-100 text-zinc-900 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100'
+                    : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400'
                 }`}
               >
                 <div className="font-semibold truncate">{s.label}</div>
@@ -238,17 +238,17 @@ export const Mission04HardwareLab: React.FC<Props> = ({ onComplete, isCompleted 
             ))}
           </div>
 
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-3 text-xs space-y-1">
-            <div className="font-semibold text-slate-900 dark:text-slate-100">
+          <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-3 text-xs space-y-1">
+            <div className="font-semibold text-zinc-900 dark:text-zinc-100">
               Slot Requirement: {currentSlot.label}
             </div>
-            <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
               {currentSlot.roleDescription}
             </p>
           </div>
 
           <div className="space-y-2">
-            <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
+            <div className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
               Assign Equipment to Selected Slot:
             </div>
             <div className="space-y-1.5">
@@ -262,17 +262,17 @@ export const Mission04HardwareLab: React.FC<Props> = ({ onComplete, isCompleted 
                     onClick={() => assignDevice(devKey)}
                     className={`w-full text-left px-3 py-2 rounded-lg border text-xs transition-colors ${
                       isSelected
-                        ? 'border-sky-500 bg-sky-500/15 text-slate-900 dark:text-slate-100'
-                        : 'border-slate-200 dark:border-slate-800 hover:border-slate-400 text-slate-700 dark:text-slate-300'
+                        ? 'border-zinc-900 bg-zinc-100 text-zinc-900 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100'
+                        : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 text-zinc-700 dark:text-zinc-300'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-semibold">{info.name}</span>
-                      <span className="font-mono text-[11px] text-sky-600 dark:text-sky-400">
+                      <span className="font-mono text-[11px] text-zinc-900 dark:text-zinc-100">
                         {info.layer}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    <div className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
                       {info.note}
                     </div>
                   </button>
@@ -284,7 +284,7 @@ export const Mission04HardwareLab: React.FC<Props> = ({ onComplete, isCompleted 
           <button
             type="button"
             onClick={runConnectivityAudit}
-            className="w-full px-4 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+            className="w-full px-4 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap"
           >
             Test Connectivity & Audit Hardware
           </button>

@@ -364,9 +364,9 @@ export const LessonDiagram: React.FC<LessonDiagramProps> = ({ diagramId, caption
   };
 
   return (
-    <figure className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950 p-4">
+    <figure className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 p-4">
       {renderDiagramSvg()}
-      <figcaption className="mt-2.5 text-center text-xs text-slate-400">
+      <figcaption className="mt-2.5 text-center text-xs text-zinc-400">
         {caption}
       </figcaption>
     </figure>

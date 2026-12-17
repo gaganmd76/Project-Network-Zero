@@ -144,15 +144,15 @@ export const Mission12VlsmSubnetLab: React.FC<Props> = ({ onComplete, isComplete
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-4">
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Multi-Department VLSM Subnet Architect
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Allocate non-overlapping subnets inside{' '}
-              <span className="font-mono text-sky-500 font-semibold">
+              <span className="font-mono text-zinc-900 dark:text-zinc-100 font-semibold">
                 {scenario.parentIp}/{scenario.parentCidr}
               </span>{' '}
               ({parentDetails.totalAddresses} total addresses). Largest host requirement first prevents boundary collisions.
@@ -166,8 +166,8 @@ export const Mission12VlsmSubnetLab: React.FC<Props> = ({ onComplete, isComplete
                 onClick={() => switchScenario(k)}
                 className={`px-3 py-1.5 rounded-lg border text-xs font-mono transition-colors whitespace-nowrap ${
                   scenarioKey === k
-                    ? 'border-sky-500 bg-sky-500/15 text-sky-600 dark:text-sky-300'
-                    : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                    ? 'border-zinc-900 bg-zinc-100 text-zinc-900 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100'
+                    : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400'
                 }`}
               >
                 {SCENARIOS[k].label}
@@ -178,22 +178,22 @@ export const Mission12VlsmSubnetLab: React.FC<Props> = ({ onComplete, isComplete
 
         {/* Visual Address Space Bar */}
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center justify-between text-xs text-zinc-500">
             <span>Address Space Map ({parentDetails.networkAddress} – {parentDetails.broadcastAddress})</span>
             {isCompleted && (
               <span className="text-emerald-600 dark:text-emerald-400 font-medium">Lab Completed</span>
             )}
           </div>
-          <div className="relative h-9 w-full rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 overflow-hidden">
+          <div className="relative h-9 w-full rounded-lg border border-zinc-300 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950 overflow-hidden">
             {allocatedSegments.map((seg) => (
               <div
                 key={seg.id}
                 style={{ left: `${seg.leftPct}%`, width: `${seg.widthPct}%` }}
                 title={`${seg.name} (/${seg.cidr})`}
-                className={`absolute top-0 bottom-0 border-r border-slate-950/50 flex items-center justify-center text-[10px] font-mono truncate px-1 ${
+                className={`absolute top-0 bottom-0 border-r border-zinc-950/50 flex items-center justify-center text-[10px] font-mono truncate px-1 ${
                   seg.valid
                     ? 'bg-emerald-500/30 text-emerald-900 dark:text-emerald-200'
-                    : 'bg-sky-500/30 text-sky-900 dark:text-sky-200'
+                    : 'bg-zinc-300/60 dark:bg-zinc-700/60 text-zinc-900 dark:text-zinc-100'
                 }`}
               >
                 {seg.name.split(' ')[0]} /{seg.cidr}
@@ -205,7 +205,7 @@ export const Mission12VlsmSubnetLab: React.FC<Props> = ({ onComplete, isComplete
         {/* Department Input Table */}
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+            <thead className="border-b border-zinc-200 dark:border-zinc-800 text-zinc-500">
               <tr>
                 <th className="py-2 pr-2 font-medium">Department</th>
                 <th className="py-2 px-2 font-medium">Hosts</th>
@@ -217,17 +217,17 @@ export const Mission12VlsmSubnetLab: React.FC<Props> = ({ onComplete, isComplete
                 <th className="py-2 pl-2 font-medium">Broadcast</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+            <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
               {scenario.departments.map((dept) => {
                 const entry = inputs[dept.id];
                 const res = validation.results[dept.id];
                 return (
                   <React.Fragment key={dept.id}>
                     <tr>
-                      <td className="py-2.5 pr-2 font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                      <td className="py-2.5 pr-2 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
                         {dept.name}
                       </td>
-                      <td className="py-2.5 px-2 font-mono tabular-nums text-sky-600 dark:text-sky-400 font-semibold">
+                      <td className="py-2.5 px-2 font-mono tabular-nums text-zinc-900 dark:text-zinc-100 font-semibold">
                         {dept.requiredHosts}
                       </td>
                       <td className="py-2 px-1.5">
@@ -237,7 +237,7 @@ export const Mission12VlsmSubnetLab: React.FC<Props> = ({ onComplete, isComplete
                           placeholder={scenario.parentIp}
                           value={entry?.networkAddress ?? ''}
                           onChange={(e) => updateField(dept.id, 'networkAddress', e.target.value)}
-                          className="w-32 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2 py-1.5 font-mono text-xs text-slate-900 dark:text-slate-100"
+                          className="w-32 rounded border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2 py-1.5 font-mono text-xs text-zinc-900 dark:text-zinc-100"
                         />
                       </td>
                       <td className="py-2 px-1.5">
@@ -247,7 +247,7 @@ export const Mission12VlsmSubnetLab: React.FC<Props> = ({ onComplete, isComplete
                           placeholder="/26"
                           value={entry?.cidr ?? ''}
                           onChange={(e) => updateField(dept.id, 'cidr', e.target.value)}
-                          className="w-14 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2 py-1.5 font-mono text-xs text-slate-900 dark:text-slate-100"
+                          className="w-14 rounded border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2 py-1.5 font-mono text-xs text-zinc-900 dark:text-zinc-100"
                         />
                       </td>
                       <td className="py-2 px-1.5">
@@ -257,7 +257,7 @@ export const Mission12VlsmSubnetLab: React.FC<Props> = ({ onComplete, isComplete
                           placeholder="255.255.255.192"
                           value={entry?.subnetMask ?? ''}
                           onChange={(e) => updateField(dept.id, 'subnetMask', e.target.value)}
-                          className="w-32 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2 py-1.5 font-mono text-xs text-slate-900 dark:text-slate-100"
+                          className="w-32 rounded border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2 py-1.5 font-mono text-xs text-zinc-900 dark:text-zinc-100"
                         />
                       </td>
                       <td className="py-2 px-1.5">
@@ -267,7 +267,7 @@ export const Mission12VlsmSubnetLab: React.FC<Props> = ({ onComplete, isComplete
                           placeholder="First IP"
                           value={entry?.firstUsable ?? ''}
                           onChange={(e) => updateField(dept.id, 'firstUsable', e.target.value)}
-                          className="w-28 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2 py-1.5 font-mono text-xs text-slate-900 dark:text-slate-100"
+                          className="w-28 rounded border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2 py-1.5 font-mono text-xs text-zinc-900 dark:text-zinc-100"
                         />
                       </td>
                       <td className="py-2 px-1.5">
@@ -277,7 +277,7 @@ export const Mission12VlsmSubnetLab: React.FC<Props> = ({ onComplete, isComplete
                           placeholder="Last IP"
                           value={entry?.lastUsable ?? ''}
                           onChange={(e) => updateField(dept.id, 'lastUsable', e.target.value)}
-                          className="w-28 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2 py-1.5 font-mono text-xs text-slate-900 dark:text-slate-100"
+                          className="w-28 rounded border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2 py-1.5 font-mono text-xs text-zinc-900 dark:text-zinc-100"
                         />
                       </td>
                       <td className="py-2 pl-1.5">
@@ -287,7 +287,7 @@ export const Mission12VlsmSubnetLab: React.FC<Props> = ({ onComplete, isComplete
                           placeholder="Broadcast"
                           value={entry?.broadcastAddress ?? ''}
                           onChange={(e) => updateField(dept.id, 'broadcastAddress', e.target.value)}
-                          className="w-28 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2 py-1.5 font-mono text-xs text-slate-900 dark:text-slate-100"
+                          className="w-28 rounded border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2 py-1.5 font-mono text-xs text-zinc-900 dark:text-zinc-100"
                         />
                       </td>
                     </tr>
@@ -325,7 +325,7 @@ export const Mission12VlsmSubnetLab: React.FC<Props> = ({ onComplete, isComplete
           <button
             type="button"
             onClick={handleVerifyPlan}
-            className="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+            className="px-5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap"
           >
             Validate Complete Subnet Plan
           </button>
@@ -335,7 +335,7 @@ export const Mission12VlsmSubnetLab: React.FC<Props> = ({ onComplete, isComplete
               setInputs(makeEmptyInputs(scenario.departments));
               setChecked(false);
             }}
-            className="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap"
+            className="px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-medium text-zinc-700 dark:text-zinc-300 whitespace-nowrap"
           >
             Clear Allocation Sheet
           </button>

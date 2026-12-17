@@ -74,6 +74,11 @@ export interface MissionBriefing {
   estimatedTime: string;
 }
 
+export interface TaskScenario {
+  title: string;
+  description: string;
+}
+
 export interface MissionDefinition {
   id: number;
   code: string;
@@ -90,6 +95,7 @@ export interface MissionDefinition {
   lessons: LessonSection[];
   labTitle: string;
   labSummary: string;
+  taskScenario: TaskScenario;
   assessment: AssessmentQuestion[];
 }
 
@@ -144,7 +150,7 @@ export interface LocalSessionStore {
   profiles: Record<string, StudentProgress>;
 }
 
-export type MissionTab = 'briefing' | 'learn' | 'lab' | 'assessment';
+export type MissionTab = 'briefing' | 'learn' | 'task';
 
 export interface SubnetDetails {
   ip: string;

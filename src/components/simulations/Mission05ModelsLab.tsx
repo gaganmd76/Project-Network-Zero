@@ -150,20 +150,20 @@ export const Mission05ModelsLab: React.FC<Props> = ({ onComplete, isCompleted })
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div className="lg:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 space-y-3">
+        <div className="lg:col-span-7 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                 Interactive Protocol Stack Explorer
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 Click any OSI layer to inspect its PDU, protocols, and TCP/IP mapping.
               </p>
             </div>
             <button
               type="button"
               onClick={handleTraceMessage}
-              className="px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+              className="px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap"
             >
               Simulate HTTPS Request
             </button>
@@ -178,8 +178,8 @@ export const Mission05ModelsLab: React.FC<Props> = ({ onComplete, isCompleted })
                   key={layer.num}
                   className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border px-3 py-2.5 transition-colors ${
                     isSelected
-                      ? 'border-sky-500 bg-sky-500/12'
-                      : 'border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700'
+                      ? 'border-zinc-900 bg-zinc-100 dark:border-zinc-100 dark:bg-zinc-800'
+                      : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-700'
                   }`}
                 >
                   <button
@@ -187,11 +187,11 @@ export const Mission05ModelsLab: React.FC<Props> = ({ onComplete, isCompleted })
                     onClick={() => handleSelectLayer(layer.num)}
                     className="flex items-center gap-3 text-left flex-1 min-w-0"
                   >
-                    <span className="font-mono text-xs font-bold text-sky-600 dark:text-sky-400 w-7 shrink-0">
+                    <span className="font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100 w-7 shrink-0">
                       L{layer.num}
                     </span>
                     <div className="min-w-0">
-                      <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                         <span>{layer.name}</span>
                         {isTracing && (
                           <span className="text-[11px] font-mono text-emerald-500">
@@ -199,7 +199,7 @@ export const Mission05ModelsLab: React.FC<Props> = ({ onComplete, isCompleted })
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] font-mono text-slate-500 truncate">
+                      <div className="text-[11px] font-mono text-zinc-500 truncate">
                         PDU: {layer.pdu}
                       </div>
                     </div>
@@ -212,7 +212,7 @@ export const Mission05ModelsLab: React.FC<Props> = ({ onComplete, isCompleted })
                       setMappingAnswers((prev) => ({ ...prev, [layer.num]: e.target.value }));
                       setMappingFeedback(null);
                     }}
-                    className="rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 sm:w-44 shrink-0"
+                    className="rounded-md border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-800 dark:text-zinc-200 sm:w-44 shrink-0"
                   >
                     <option value="">Map to TCP/IP...</option>
                     <option value="Application">TCP/IP: Application</option>
@@ -227,9 +227,9 @@ export const Mission05ModelsLab: React.FC<Props> = ({ onComplete, isCompleted })
         </div>
 
         <div className="lg:col-span-5 space-y-4">
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-3">
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="text-xs font-mono text-sky-600 dark:text-sky-400">
+              <div className="text-xs font-mono text-zinc-900 dark:text-zinc-100">
                 OSI Layer {selectedLayer.num} · Inspected {inspectedLayers.length}/7
               </div>
               {isCompleted && (
@@ -238,24 +238,24 @@ export const Mission05ModelsLab: React.FC<Props> = ({ onComplete, isCompleted })
                 </span>
               )}
             </div>
-            <h4 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+            <h4 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
               {selectedLayer.name} Layer
             </h4>
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
               {selectedLayer.functionSummary}
             </p>
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+            <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800 space-y-2 text-xs">
               <div>
-                <span className="font-semibold text-slate-700 dark:text-slate-200">Data Unit (PDU): </span>
-                <span className="font-mono text-cyan-600 dark:text-cyan-300">{selectedLayer.pdu}</span>
+                <span className="font-semibold text-zinc-700 dark:text-zinc-200">Data Unit (PDU): </span>
+                <span className="font-mono text-zinc-900 dark:text-zinc-100">{selectedLayer.pdu}</span>
               </div>
               <div>
-                <span className="font-semibold text-slate-700 dark:text-slate-200">Example Protocols: </span>
-                <span className="text-slate-600 dark:text-slate-300">{selectedLayer.protocols}</span>
+                <span className="font-semibold text-zinc-700 dark:text-zinc-200">Example Protocols: </span>
+                <span className="text-zinc-600 dark:text-zinc-300">{selectedLayer.protocols}</span>
               </div>
               <div>
-                <span className="font-semibold text-slate-700 dark:text-slate-200">Addressing Info: </span>
-                <span className="font-mono text-slate-600 dark:text-slate-300">{selectedLayer.addressing}</span>
+                <span className="font-semibold text-zinc-700 dark:text-zinc-200">Addressing Info: </span>
+                <span className="font-mono text-zinc-600 dark:text-zinc-300">{selectedLayer.addressing}</span>
               </div>
             </div>
           </div>
@@ -271,7 +271,7 @@ export const Mission05ModelsLab: React.FC<Props> = ({ onComplete, isCompleted })
           <button
             type="button"
             onClick={handleVerifyMapping}
-            className="w-full px-4 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+            className="w-full px-4 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap"
           >
             Verify OSI-to-TCP/IP Mapping
           </button>

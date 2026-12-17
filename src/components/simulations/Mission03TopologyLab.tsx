@@ -315,9 +315,9 @@ export const Mission03TopologyLab: React.FC<Props> = ({ onComplete, isCompleted 
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-medium text-slate-500 mr-1">Presets:</span>
+          <span className="text-xs font-medium text-zinc-500 mr-1">Presets:</span>
           {(
             [
               ['star', 'Star'],
@@ -331,7 +331,7 @@ export const Mission03TopologyLab: React.FC<Props> = ({ onComplete, isCompleted 
               key={id}
               type="button"
               onClick={() => applyPreset(id)}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors whitespace-nowrap"
+              className="px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:border-zinc-500 text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-colors whitespace-nowrap"
             >
               {label}
             </button>
@@ -342,14 +342,14 @@ export const Mission03TopologyLab: React.FC<Props> = ({ onComplete, isCompleted 
           <button
             type="button"
             onClick={() => addNode('pc')}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap"
+            className="px-2.5 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs font-medium text-zinc-800 dark:text-zinc-100 whitespace-nowrap"
           >
             + Add PC
           </button>
           <button
             type="button"
             onClick={() => addNode('switch')}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium text-slate-800 dark:text-slate-100 whitespace-nowrap"
+            className="px-2.5 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs font-medium text-zinc-800 dark:text-zinc-100 whitespace-nowrap"
           >
             + Add Switch
           </button>
@@ -357,7 +357,7 @@ export const Mission03TopologyLab: React.FC<Props> = ({ onComplete, isCompleted 
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-900 border border-slate-300 dark:border-slate-800">
+        <div className="flex items-center gap-1.5 p-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800">
           {(
             [
               ['select', 'Drag Nodes'],
@@ -374,8 +374,8 @@ export const Mission03TopologyLab: React.FC<Props> = ({ onComplete, isCompleted 
               }}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
                 mode === m
-                  ? 'bg-white dark:bg-sky-600 text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 shadow-sm'
+                  : 'text-zinc-600 dark:text-zinc-400'
               }`}
             >
               {lbl}
@@ -383,7 +383,7 @@ export const Mission03TopologyLab: React.FC<Props> = ({ onComplete, isCompleted 
           ))}
         </div>
 
-        <div className="text-xs font-mono tabular-nums text-slate-600 dark:text-slate-400">
+        <div className="text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-400">
           Reachable Healthy Nodes: {reachability.connectedHealthyCount}/{reachability.healthyCount}
           {isCompleted && ' · Lab Completed'}
         </div>
@@ -436,7 +436,7 @@ export const Mission03TopologyLab: React.FC<Props> = ({ onComplete, isCompleted 
         })}
       </NetworkCanvas>
 
-      <p className="text-xs text-slate-500 dark:text-slate-400">
+      <p className="text-xs text-zinc-500 dark:text-zinc-400">
         {mode === 'select' && 'Tip: Drag devices to arrange layout. Switch modes above to wire cables or test failures.'}
         {mode === 'connect' &&
           (pendingConnectId
@@ -457,7 +457,7 @@ export const Mission03TopologyLab: React.FC<Props> = ({ onComplete, isCompleted 
         <button
           type="button"
           onClick={handleVerifyResilience}
-          className="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+          className="px-5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap"
         >
           Verify Fault-Tolerant Design
         </button>
@@ -468,7 +468,7 @@ export const Mission03TopologyLab: React.FC<Props> = ({ onComplete, isCompleted 
             setFailedLinkIds([]);
             setVerificationFeedback(null);
           }}
-          className="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition-colors whitespace-nowrap"
+          className="px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium transition-colors whitespace-nowrap"
         >
           Restore Failed Nodes/Links
         </button>

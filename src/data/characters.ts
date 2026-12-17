@@ -6,7 +6,7 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     name: 'Alex Morgan',
     role: 'Network Operations Manager',
     initials: 'AM',
-    accentColor: 'text-sky-400',
+    accentColor: 'text-zinc-300',
     bio: 'Leads NexaTech infrastructure strategy, approves network rollouts, and assigns engineering missions.',
   },
   sarah: {
@@ -14,7 +14,7 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     name: 'Sarah Chen',
     role: 'Senior Network Engineer',
     initials: 'SC',
-    accentColor: 'text-cyan-400',
+    accentColor: 'text-zinc-300',
     bio: 'Specializes in switching, routing, subnet architecture, and IPv6 migration across NexaTech sites.',
   },
   daniel: {
@@ -22,7 +22,7 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     name: 'Daniel Reed',
     role: 'Systems Administrator',
     initials: 'DR',
-    accentColor: 'text-emerald-400',
+    accentColor: 'text-zinc-300',
     bio: 'Maintains internal application servers, DNS/DHCP infrastructure, and packet capture diagnostics.',
   },
   maya: {
@@ -30,7 +30,7 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     name: 'Maya Patel',
     role: 'IT Support Engineer',
     initials: 'MP',
-    accentColor: 'text-amber-400',
+    accentColor: 'text-zinc-300',
     bio: 'Handles workstation connectivity, floor cabling, wireless access issues, and endpoint onboarding.',
   },
 };

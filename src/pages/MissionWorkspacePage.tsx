@@ -7,7 +7,6 @@ import {
   ChevronDown,
   ChevronUp,
   ClipboardCheck,
-  FlaskConical,
   HelpCircle,
   Lock,
   Terminal,
@@ -17,7 +16,6 @@ import { getMissionById, MISSIONS } from '../data/missions';
 import { MissionTab, StudentProgress } from '../types/network';
 import { createEmptyMissionRecord } from '../utils/storage';
 import { LessonDiagram } from '../components/lessons/LessonDiagram';
-import { LabDispatcher } from '../components/simulations/LabDispatcher';
 import { FeedbackPanel } from '../components/shared/FeedbackPanel';
 
 interface MissionWorkspacePageProps {
@@ -25,7 +23,6 @@ interface MissionWorkspacePageProps {
   progress: StudentProgress;
   navigate: (route: string) => void;
   onCompleteLesson: (missionId: number, lessonId: string) => void;
-  onCompleteLab: (missionId: number) => void;
   onSubmitAssessment: (missionId: number, score: number, total: number) => void;
 }
 
@@ -34,13 +31,12 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
   progress,
   navigate,
   onCompleteLesson,
-  onCompleteLab,
   onSubmitAssessment,
 }) => {
   const mission = getMissionById(missionId);
   const [activeTab, setActiveTab] = useState<MissionTab>('briefing');
   const [activeLessonIdx, setActiveLessonIdx] = useState(0);
-  const [expandedDetailIds, setExpandedDetailIds] = useState<Record<string, boolean>>({});
+  const [showStudyNotes, setShowStudyNotes] = useState(false);
   const [kcSelections, setKcSelections] = useState<Record<string, number>>({});
   const [kcSubmitted, setKcSubmitted] = useState<Record<string, boolean>>({});
 
@@ -52,6 +48,7 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
   useEffect(() => {
     setActiveTab('briefing');
     setActiveLessonIdx(0);
+    setShowStudyNotes(false);
     setKcSelections({});
     setKcSubmitted({});
     setAssessAnswers({});
@@ -59,16 +56,20 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
     setRevealedHints({});
   }, [missionId]);
 
+  useEffect(() => {
+    setShowStudyNotes(false);
+  }, [activeLessonIdx]);
+
   if (!mission) {
     return (
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-8 text-center space-y-3">
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 text-center space-y-3">
         <h1 className="text-lg font-bold">Mission Not Found</h1>
         <button
           type="button"
           onClick={() => navigate('#/missions')}
-          className="px-4 py-2 rounded-lg bg-sky-600 text-white text-xs font-semibold"
+          className="px-4 py-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-semibold"
         >
-          Back to Mission Map
+          Back to Missions
         </button>
       </div>
     );
@@ -81,20 +82,20 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
 
   if (!isUnlocked) {
     return (
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-8 text-center space-y-4 max-w-xl mx-auto">
-        <Lock className="w-8 h-8 text-slate-400 mx-auto" />
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 text-center space-y-4 max-w-lg mx-auto">
+        <Lock className="w-8 h-8 text-zinc-400 mx-auto" />
         <h1 className="font-display text-xl font-bold">
-          Mission {String(mission.id).padStart(2, '0')} Is Locked
+          {mission.code} Locked
         </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          Complete Mission {String(mission.id - 1).padStart(2, '0')}’s practical lab and scenario assessment to unlock &ldquo;{mission.title}&rdquo;.
+        <p className="text-xs text-zinc-600 dark:text-zinc-400">
+          Complete Mission {String(mission.id - 1).padStart(2, '0')} first to unlock &ldquo;{mission.title}&rdquo;.
         </p>
         <button
           type="button"
           onClick={() => navigate('#/missions')}
-          className="px-4 py-2.5 rounded-lg bg-sky-600 text-white text-xs font-semibold"
+          className="px-4 py-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-semibold"
         >
-          Return to Mission Map
+          Back to Missions
         </button>
       </div>
     );
@@ -102,10 +103,8 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
 
   const lead = CHARACTERS[mission.briefing.leadCharacter];
   const currentLesson = mission.lessons[activeLessonIdx] ?? mission.lessons[0];
-
-  const toggleDetail = (key: string) => {
-    setExpandedDetailIds((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
+  const totalMissionXp =
+    mission.xpReward.lesson + mission.xpReward.lab + mission.xpReward.assessment;
 
   const handleCheckKnowledge = (lessonId: string, selectedIdx: number, correctIdx: number) => {
     setKcSubmitted((prev) => ({ ...prev, [lessonId]: true }));
@@ -134,38 +133,35 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
   return (
     <div className="space-y-6">
       {/* Mission Header */}
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-5 space-y-3">
+      <div className="border-b border-zinc-200 dark:border-zinc-800 pb-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <span className="font-mono font-semibold text-sky-600 dark:text-sky-400">
-              Mission {String(mission.id).padStart(2, '0')}
+          <div className="text-xs text-zinc-500 dark:text-zinc-400">
+            <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100">
+              {mission.code}
             </span>
-            <span aria-hidden="true">·</span>
+            <span className="mx-1.5">·</span>
             <span>{mission.topic}</span>
-            <span aria-hidden="true">·</span>
-            <span>{mission.difficulty}</span>
-            <span aria-hidden="true">·</span>
-            <span>Est. {mission.briefing.estimatedTime}</span>
+            <span className="mx-1.5">·</span>
+            <span>{mission.briefing.estimatedTime}</span>
           </div>
           {isCompleted && (
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              <CheckCircle2 className="w-4 h-4" /> Mission Completed
+              <CheckCircle2 className="w-4 h-4" /> Completed
             </span>
           )}
         </div>
 
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-50">
+        <h1 className="font-display text-2xl font-bold text-zinc-900 dark:text-zinc-50">
           {mission.title}
         </h1>
 
-        {/* Tab Bar */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-2">
+        {/* Clean Tab Bar */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-1">
           {(
             [
               ['briefing', '1. Briefing', Terminal],
-              ['learn', `2. Learning Zone (${record.completedLessons.length}/${mission.lessons.length})`, BookOpen],
-              ['lab', `3. Practical Lab${record.labCompleted ? ' (Done)' : ''}`, FlaskConical],
-              ['assessment', `4. Assessment${record.assessmentPassed ? ' (Passed)' : ''}`, ClipboardCheck],
+              ['learn', `2. Learn (${record.completedLessons.length}/${mission.lessons.length})`, BookOpen],
+              ['task', `3. Task${record.assessmentPassed ? ' ✓' : ''}`, ClipboardCheck],
             ] as Array<[MissionTab, string, React.ComponentType<{ className?: string }>]>
           ).map(([tabId, label, Icon]) => {
             const active = activeTab === tabId;
@@ -174,10 +170,10 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
                 key={tabId}
                 type="button"
                 onClick={() => setActiveTab(tabId)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap ${
                   active
-                    ? 'border-sky-500 bg-sky-600 text-white'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] text-slate-700 dark:text-slate-300 hover:border-slate-400'
+                    ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950'
+                    : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -188,118 +184,72 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
         </div>
       </div>
 
-      {/* TAB 1: MISSION BRIEFING */}
+      {/* TAB 1: BRIEFING */}
       {activeTab === 'briefing' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-8 space-y-5">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 space-y-5">
-              <div className="space-y-2">
-                <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
-                  NexaTech Situation Report
-                </h2>
-                <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                  {mission.briefing.companyContext}
-                </p>
+        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-5 max-w-3xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-zinc-800">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100 shrink-0">
+                {lead.initials}
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200 dark:border-slate-800">
-                <div className="space-y-1.5">
-                  <div className="text-xs font-semibold text-amber-600 dark:text-amber-400">
-                    Current Operational Problem
-                  </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {mission.briefing.currentProblem}
-                  </p>
+              <div>
+                <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  {lead.name} · {lead.role}
                 </div>
-                <div className="space-y-1.5">
-                  <div className="text-xs font-semibold text-rose-600 dark:text-rose-400">
-                    Reported Incident
-                  </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {mission.briefing.incident}
-                  </p>
+                <div className="text-[11px] text-zinc-500">
+                  Your Role: {mission.briefing.yourRole}
                 </div>
-              </div>
-
-              <div className="rounded-lg border border-sky-500/30 bg-sky-500/8 p-4 space-y-2">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center font-mono text-xs font-bold text-sky-400 shrink-0">
-                    {lead.initials}
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                      {lead.name}
-                    </div>
-                    <div className="text-[11px] text-slate-500">{lead.role}</div>
-                  </div>
-                </div>
-                <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
-                  &ldquo;{mission.briefing.managerInstructions}&rdquo;
-                </p>
               </div>
             </div>
-
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 space-y-3">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                Mission Objectives
-              </h3>
-              <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
-                {mission.briefing.objectives.map((obj, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span className="font-mono text-xs text-sky-500 font-bold mt-0.5">
-                      {String(idx + 1).padStart(2, '0')}.
-                    </span>
-                    <span>{obj}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+              +{totalMissionXp} XP Total
             </div>
           </div>
 
-          <div className="lg:col-span-4 space-y-4">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-4 text-xs">
-              <div>
-                <div className="text-slate-500">Assigned Role</div>
-                <div className="font-semibold text-slate-900 dark:text-slate-100 mt-0.5">
-                  {mission.briefing.yourRole}
-                </div>
-              </div>
-              <div>
-                <div className="text-slate-500">Expected Outcome</div>
-                <p className="text-slate-700 dark:text-slate-300 mt-0.5 leading-relaxed">
-                  {mission.briefing.expectedOutcome}
-                </p>
-              </div>
-              <div>
-                <div className="text-slate-500">Skills Practiced</div>
-                <div className="text-slate-700 dark:text-slate-200 mt-1">
-                  {mission.briefing.skillsRequired.join(' · ')}
-                </div>
-              </div>
-              <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
-                <div className="text-slate-500 mb-1">Mission XP Breakdown</div>
-                <div className="font-mono tabular-nums text-slate-700 dark:text-slate-300 space-y-0.5">
-                  <div>Lessons: +{mission.xpReward.lesson} XP</div>
-                  <div>Practical Lab: +{mission.xpReward.lab} XP</div>
-                  <div>Assessment: +{mission.xpReward.assessment} XP</div>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveTab('learn')}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors"
-              >
-                <span>Enter Learning Zone</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
+          <div className="space-y-3">
+            <p className="text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed">
+              {mission.briefing.incident}
+            </p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 italic leading-relaxed">
+              &ldquo;{mission.briefing.managerInstructions}&rdquo;
+            </p>
+          </div>
+
+          <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-2.5">
+            <h2 className="text-xs font-semibold text-zinc-500">
+              Objectives
+            </h2>
+            <ul className="space-y-1.5 text-sm text-zinc-700 dark:text-zinc-300">
+              {mission.briefing.objectives.map((obj, idx) => (
+                <li key={idx} className="flex items-start gap-2">
+                  <span className="font-mono text-xs text-zinc-400 font-semibold mt-0.5">
+                    {idx + 1}.
+                  </span>
+                  <span>{obj}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-md">
+              {mission.briefing.expectedOutcome}
+            </p>
+            <button
+              type="button"
+              onClick={() => setActiveTab('learn')}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap"
+            >
+              <span>Start Learning</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
       )}
 
-      {/* TAB 2: LEARNING ZONE */}
+      {/* TAB 2: LEARN */}
       {activeTab === 'learn' && currentLesson && (
-        <div className="space-y-6">
+        <div className="space-y-5 max-w-4xl">
           {mission.lessons.length > 1 && (
             <div className="flex flex-wrap items-center gap-2">
               {mission.lessons.map((l, idx) => {
@@ -309,167 +259,143 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
                     key={l.id}
                     type="button"
                     onClick={() => setActiveLessonIdx(idx)}
-                    className={`px-3.5 py-2 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap ${
                       activeLessonIdx === idx
-                        ? 'border-sky-500 bg-sky-500/15 text-sky-600 dark:text-sky-300'
-                        : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                        ? 'border-zinc-900 bg-zinc-100 text-zinc-900 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100'
+                        : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400'
                     }`}
                   >
-                    Lesson {idx + 1}: {l.title} {lDone ? '✓' : ''}
+                    {idx + 1}. {l.title} {lDone ? '✓' : ''}
                   </button>
                 );
               })}
             </div>
           )}
 
-          <article className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
-              <div>
-                <div className="text-xs text-sky-600 dark:text-sky-400 font-medium">
-                  Engineering Concept Module
-                </div>
-                <h2 className="font-display text-xl font-bold text-slate-900 dark:text-slate-100 mt-0.5">
-                  {currentLesson.title}
-                </h2>
-              </div>
+          <article className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-zinc-200 dark:border-zinc-800">
+              <h2 className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                {currentLesson.title}
+              </h2>
               {record.completedLessons.includes(currentLesson.id) && (
                 <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                  Lesson Verified ✓
+                  Verified ✓
                 </span>
               )}
             </div>
 
-            {/* Definition + Simple */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              <div className="space-y-1.5">
-                <h3 className="text-xs font-semibold text-slate-500">Formal Definition</h3>
-                <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
-                  {currentLesson.definition}
-                </p>
-              </div>
-              <div className="space-y-1.5">
-                <h3 className="text-xs font-semibold text-slate-500">Intuitive Explanation</h3>
-                <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                  {currentLesson.simpleExplanation}
-                </p>
-              </div>
-            </div>
+            <p className="text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed max-w-[70ch]">
+              {currentLesson.simpleExplanation}
+            </p>
 
-            {/* SVG Diagram */}
             <LessonDiagram diagramId={currentLesson.diagramId} caption={currentLesson.diagramCaption} />
 
-            {/* Detailed Technical Explanation */}
-            <div className="space-y-2">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                Detailed Engineering Explanation
-              </h3>
-              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line max-w-[75ch]">
-                {currentLesson.technicalExplanation}
-              </p>
-            </div>
-
-            {/* Real-World Analogy */}
-            <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 p-4 space-y-1">
-              <div className="text-xs font-semibold text-cyan-600 dark:text-cyan-400">
-                Real-World Analogy
-              </div>
-              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                {currentLesson.analogy}
-              </p>
-            </div>
-
-            {/* Formulas & Worked Examples */}
-            {(currentLesson.formulas || currentLesson.workedExamples) && (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                {currentLesson.formulas && (
-                  <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 space-y-2">
-                    <h4 className="text-xs font-semibold text-slate-500">Key Formulas</h4>
-                    <ul className="space-y-1.5 font-mono text-xs text-sky-600 dark:text-sky-300">
-                      {currentLesson.formulas.map((f, i) => (
-                        <li key={i}>{f}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {currentLesson.workedExamples && (
-                  <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 space-y-2">
-                    {currentLesson.workedExamples.map((ex, i) => (
-                      <div key={i} className="space-y-1.5">
-                        <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                          Worked Example: {ex.title}
-                        </h4>
-                        <ol className="space-y-1 text-xs text-slate-600 dark:text-slate-300 list-decimal list-inside">
-                          {ex.steps.map((st, idx) => (
-                            <li key={idx} className="font-mono leading-relaxed">{st}</li>
-                          ))}
-                        </ol>
-                        <div className="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 pt-1">
-                          Result: {ex.result}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
+            {currentLesson.formulas && currentLesson.formulas.length > 0 && (
+              <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800 space-y-1.5">
+                <div className="text-xs font-semibold text-zinc-500">Key Formulas</div>
+                <ul className="space-y-1 font-mono text-xs text-zinc-800 dark:text-zinc-200">
+                  {currentLesson.formulas.map((f, i) => (
+                    <li key={i}>{f}</li>
+                  ))}
+                </ul>
               </div>
             )}
 
-            {/* Terminology & Expandable Reference Panels */}
-            <div className="space-y-3">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                Core Technical Terminology
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {currentLesson.terminology.map((t) => (
-                  <div
-                    key={t.term}
-                    className="rounded-lg border border-slate-200 dark:border-slate-800 p-3 text-xs space-y-1"
-                  >
-                    <div className="font-semibold text-slate-900 dark:text-slate-100">{t.term}</div>
-                    <div className="text-slate-600 dark:text-slate-400 leading-relaxed">{t.definition}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <div className="border-t border-zinc-200 dark:border-zinc-800 pt-4">
+              <button
+                type="button"
+                onClick={() => setShowStudyNotes((prev) => !prev)}
+                className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:underline"
+              >
+                <span>{showStudyNotes ? 'Hide Study Notes' : 'Read Study Notes & Worked Examples'}</span>
+                {showStudyNotes ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </button>
 
-            {/* Expandable Engineering Notes */}
-            <div className="border border-slate-200 dark:border-slate-800 rounded-xl divide-y divide-slate-200 dark:divide-slate-800">
-              {[
-                ['examples', 'Practical Engineering Examples', currentLesson.examples],
-                ['tradeoffs', 'Advantages & Limitations', [...currentLesson.advantages.map((a) => `Advantage: ${a}`), ...currentLesson.limitations.map((l) => `Limitation: ${l}`)]],
-                ['mistakes', 'Common Engineering Mistakes & Key Facts', [...currentLesson.commonMistakes.map((m) => `Common Mistake: ${m}`), ...currentLesson.importantFacts.map((f) => `Key Fact: ${f}`)]],
-              ].map(([key, title, items]) => {
-                const open = Boolean(expandedDetailIds[String(key)]);
-                return (
-                  <div key={String(key)}>
-                    <button
-                      type="button"
-                      onClick={() => toggleDetail(String(key))}
-                      className="w-full px-4 py-3 flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900/50"
-                    >
-                      <span>{String(title)}</span>
-                      {open ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                    </button>
-                    {open && (
-                      <ul className="px-4 pb-4 pt-1 space-y-1.5 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
-                        {(items as string[]).map((item, idx) => (
-                          <li key={idx} className="leading-relaxed">{item}</li>
+              {showStudyNotes && (
+                <div className="mt-4 pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-5 text-sm">
+                  <div className="space-y-1">
+                    <div className="text-xs font-semibold text-zinc-500">Definition</div>
+                    <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-[70ch]">
+                      {currentLesson.definition}
+                    </p>
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="text-xs font-semibold text-zinc-500">Technical Details</div>
+                    <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line max-w-[70ch]">
+                      {currentLesson.technicalExplanation}
+                    </p>
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="text-xs font-semibold text-zinc-500">Analogy</div>
+                    <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-[70ch]">
+                      {currentLesson.analogy}
+                    </p>
+                  </div>
+
+                  {currentLesson.workedExamples && currentLesson.workedExamples.length > 0 && (
+                    <div className="space-y-3">
+                      <div className="text-xs font-semibold text-zinc-500">Worked Examples</div>
+                      {currentLesson.workedExamples.map((ex, i) => (
+                        <div key={i} className="space-y-1 text-xs">
+                          <div className="font-semibold text-zinc-900 dark:text-zinc-100">{ex.title}</div>
+                          <ol className="space-y-0.5 text-zinc-600 dark:text-zinc-300 list-decimal list-inside font-mono">
+                            {ex.steps.map((st, idx) => (
+                              <li key={idx}>{st}</li>
+                            ))}
+                          </ol>
+                          <div className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                            Result: {ex.result}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="space-y-2">
+                    <div className="text-xs font-semibold text-zinc-500">Key Terms</div>
+                    <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-xs">
+                      {currentLesson.terminology.map((t) => (
+                        <div key={t.term}>
+                          <dt className="font-semibold text-zinc-900 dark:text-zinc-100">{t.term}</dt>
+                          <dd className="text-zinc-600 dark:text-zinc-400">{t.definition}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div className="space-y-1">
+                      <div className="font-semibold text-zinc-500">Key Facts</div>
+                      <ul className="space-y-1 text-zinc-600 dark:text-zinc-300 list-disc list-inside">
+                        {currentLesson.importantFacts.map((f, idx) => (
+                          <li key={idx}>{f}</li>
                         ))}
                       </ul>
-                    )}
+                    </div>
+                    <div className="space-y-1">
+                      <div className="font-semibold text-zinc-500">Common Mistakes</div>
+                      <ul className="space-y-1 text-zinc-600 dark:text-zinc-300 list-disc list-inside">
+                        {currentLesson.commonMistakes.map((m, idx) => (
+                          <li key={idx}>{m}</li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                );
-              })}
+                </div>
+              )}
             </div>
 
-            {/* Lesson Knowledge Check */}
-            <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-5 space-y-4">
-              <div className="text-xs font-semibold text-sky-600 dark:text-sky-400">
-                Quick Knowledge Check (Required for Lesson Credit)
+            {/* Inline Knowledge Check */}
+            <div className="border-t border-zinc-200 dark:border-zinc-800 pt-5 space-y-3.5">
+              <div className="text-xs font-semibold text-zinc-500">
+                Quick Check
               </div>
-              <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+              <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
                 {currentLesson.knowledgeCheck.question}
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {currentLesson.knowledgeCheck.options.map((opt, idx) => {
                   const chosen = kcSelections[currentLesson.id] === idx;
                   return (
@@ -482,8 +408,8 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
                       }}
                       className={`text-left px-3.5 py-2.5 rounded-lg border text-xs transition-colors ${
                         chosen
-                          ? 'border-sky-500 bg-sky-500/15 text-slate-900 dark:text-slate-100 font-medium'
-                          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300'
+                          ? 'border-zinc-900 bg-zinc-100 text-zinc-900 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100 font-medium'
+                          : 'border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400'
                       }`}
                     >
                       {opt}
@@ -501,18 +427,18 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
                   }
                   title={
                     kcSelections[currentLesson.id] === currentLesson.knowledgeCheck.correctIndex
-                      ? 'Knowledge Check Passed'
-                      : 'Re-examine the Concept'
+                      ? 'Correct'
+                      : 'Try Again'
                   }
                   message={
                     kcSelections[currentLesson.id] === currentLesson.knowledgeCheck.correctIndex
                       ? currentLesson.knowledgeCheck.explanation
-                      : 'Review the technical explanation and diagram above, then select the option that aligns with the standard.'
+                      : 'Review the diagram and key idea above, then try another option.'
                   }
                 />
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <button
                   type="button"
                   disabled={kcSelections[currentLesson.id] === undefined}
@@ -523,9 +449,9 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
                       currentLesson.knowledgeCheck.correctIndex
                     )
                   }
-                  className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-40 text-white text-xs font-semibold whitespace-nowrap"
+                  className="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 disabled:opacity-40 text-white dark:text-zinc-950 text-xs font-semibold whitespace-nowrap"
                 >
-                  Check Understanding
+                  Check Answer
                 </button>
 
                 <div className="flex items-center gap-2">
@@ -533,26 +459,26 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveLessonIdx((i) => i - 1)}
-                      className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium"
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-medium"
                     >
-                      <ArrowLeft className="w-3.5 h-3.5" /> Prev Lesson
+                      <ArrowLeft className="w-3.5 h-3.5" /> Prev
                     </button>
                   )}
                   {activeLessonIdx < mission.lessons.length - 1 ? (
                     <button
                       type="button"
                       onClick={() => setActiveLessonIdx((i) => i + 1)}
-                      className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium"
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-medium"
                     >
-                      Next Lesson <ArrowRight className="w-3.5 h-3.5" />
+                      Next <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   ) : (
                     <button
                       type="button"
-                      onClick={() => setActiveTab('lab')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold"
+                      onClick={() => setActiveTab('task')}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold"
                     >
-                      <span>Proceed to Practical Lab</span>
+                      <span>Start Task</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   )}
@@ -563,54 +489,28 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
         </div>
       )}
 
-      {/* TAB 3: PRACTICAL LAB */}
-      {activeTab === 'lab' && (
-        <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="font-display text-xl font-bold text-slate-900 dark:text-slate-100">
-                {mission.labTitle}
-              </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                {mission.labSummary}
-              </p>
+      {/* TAB 3: SCENARIO TASK */}
+      {activeTab === 'task' && (
+        <div className="space-y-5 max-w-3xl">
+          {/* Complete Scenario Description */}
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                Scenario
+              </span>
+              <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                Pass: {passingScore}/{mission.assessment.length} · Best: {record.bestScore}/{mission.assessment.length}
+              </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setActiveTab('assessment')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-sky-500 text-xs font-semibold whitespace-nowrap"
-            >
-              <span>Go to Assessment</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            <h2 className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              {mission.taskScenario.title}
+            </h2>
+            <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              {mission.taskScenario.description}
+            </p>
           </div>
 
-          <LabDispatcher
-            missionId={mission.id}
-            isCompleted={record.labCompleted}
-            onComplete={() => onCompleteLab(mission.id)}
-          />
-        </div>
-      )}
-
-      {/* TAB 4: MISSION ASSESSMENT */}
-      {activeTab === 'assessment' && (
-        <div className="space-y-5">
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h2 className="font-display text-xl font-bold text-slate-900 dark:text-slate-100">
-                Mission {String(mission.id).padStart(2, '0')} Scenario Assessment
-              </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                Score at least {passingScore} out of {mission.assessment.length} to pass and unlock the next mission.
-                {!record.labCompleted && ' Note: Complete the Practical Lab as well to finalize mission completion.'}
-              </p>
-            </div>
-            <div className="text-xs font-mono tabular-nums text-slate-500">
-              Attempts: {record.attempts} · Best: {record.bestScore}/{mission.assessment.length}
-            </div>
-          </div>
-
+          {/* Scenario-Based Questions */}
           <div className="space-y-4">
             {mission.assessment.map((q, qIdx) => {
               const selected = assessAnswers[q.id];
@@ -620,17 +520,17 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
               return (
                 <div
                   key={q.id}
-                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-3.5"
+                  className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1">
-                      <div className="text-xs font-mono text-sky-600 dark:text-sky-400">
-                        Scenario {qIdx + 1} of {mission.assessment.length}
-                      </div>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                        <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 mr-1.5">
+                          Q{qIdx + 1}.
+                        </span>
                         {q.scenario}
                       </p>
-                      <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 pt-1">
+                      <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                         {q.question}
                       </h3>
                     </div>
@@ -640,20 +540,20 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
                       onClick={() =>
                         setRevealedHints((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
                       }
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 hover:border-sky-500 shrink-0 whitespace-nowrap"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-500 hover:border-zinc-400 shrink-0 whitespace-nowrap"
                     >
                       <HelpCircle className="w-3.5 h-3.5" />
-                      <span>{hintVisible ? 'Hide Hint' : 'Hint'}</span>
+                      <span>{hintVisible ? 'Hide' : 'Hint'}</span>
                     </button>
                   </div>
 
                   {hintVisible && (
-                    <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-800 dark:text-amber-200">
-                      Hint: {q.hint}
+                    <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200">
+                      {q.hint}
                     </div>
                   )}
 
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     {q.options.map((opt, optIdx) => {
                       const picked = selected === optIdx;
                       return (
@@ -664,10 +564,10 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
                             setAssessAnswers((prev) => ({ ...prev, [q.id]: optIdx }));
                             setAssessSubmitted(false);
                           }}
-                          className={`w-full text-left px-4 py-2.5 rounded-lg border text-xs transition-colors ${
+                          className={`w-full text-left px-3.5 py-2 rounded-lg border text-xs transition-colors ${
                             picked
-                              ? 'border-sky-500 bg-sky-500/15 text-slate-900 dark:text-slate-100 font-medium'
-                              : 'border-slate-200 dark:border-slate-800 hover:border-slate-400 text-slate-700 dark:text-slate-300'
+                              ? 'border-zinc-900 bg-zinc-100 text-zinc-900 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100 font-medium'
+                              : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 text-zinc-700 dark:text-zinc-300'
                           }`}
                         >
                           {opt}
@@ -679,13 +579,13 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
                   {assessSubmitted && selected !== undefined && (
                     <FeedbackPanel
                       variant={isRight ? 'success' : 'error'}
-                      title={isRight ? 'Correct Analysis' : 'Incorrect Selection'}
+                      title={isRight ? 'Correct' : 'Incorrect'}
                       message={
                         isRight
                           ? q.explanation
                           : q.wrongOptionExplanations[selected] || q.explanation
                       }
-                      detail={!isRight ? `Engineering Reasoning: ${q.explanation}` : undefined}
+                      detail={!isRight ? q.explanation : undefined}
                     />
                   )}
                 </div>
@@ -698,17 +598,15 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
               variant={justPassed ? 'success' : 'warning'}
               title={
                 justPassed
-                  ? `Assessment Passed (${assessmentScore}/${mission.assessment.length})`
-                  : `Score: ${assessmentScore}/${mission.assessment.length} — Review Diagnostics`
+                  ? `Task Passed (${assessmentScore}/${mission.assessment.length})`
+                  : `Score: ${assessmentScore}/${mission.assessment.length}`
               }
               message={
                 justPassed
-                  ? record.labCompleted
-                    ? hasNextMission
-                      ? `Mission ${String(mission.id).padStart(2, '0')} complete! Mission ${String(mission.id + 1).padStart(2, '0')} is now unlocked.`
-                      : 'Congratulations! You have completed all 13 missions of Project Network Zero. Visit Achievements to print your completion certificate.'
-                    : 'Assessment passed! Complete the Practical Lab tab to finalize full mission completion and unlock the next mission.'
-                  : `You need at least ${passingScore}/${mission.assessment.length} to pass. Review the explanations above and retry.`
+                  ? hasNextMission
+                    ? `Mission ${String(mission.id).padStart(2, '0')} complete. Next mission unlocked.`
+                    : 'All 13 missions complete. Visit Badges to claim your certificate.'
+                  : `Need ${passingScore}/${mission.assessment.length} to pass.`
               }
             />
           )}
@@ -718,28 +616,19 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
               type="button"
               disabled={!allAssessAnswered}
               onClick={handleAssessmentSubmit}
-              className="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors whitespace-nowrap"
+              className="px-5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 disabled:opacity-45 disabled:cursor-not-allowed text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap"
             >
-              Submit Assessment
+              Submit Task
             </button>
 
-            <div className="flex items-center gap-3">
-              {!record.labCompleted && (
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('lab')}
-                  className="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium"
-                >
-                  Open Practical Lab
-                </button>
-              )}
+            <div className="flex items-center gap-2.5">
               {isCompleted && hasNextMission && (
                 <button
                   type="button"
                   onClick={() => navigate(`#/mission/${mission.id + 1}`)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold whitespace-nowrap"
                 >
-                  <span>Next: Mission {String(mission.id + 1).padStart(2, '0')}</span>
+                  <span>Next: M{String(mission.id + 1).padStart(2, '0')}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               )}
@@ -747,9 +636,9 @@ export const MissionWorkspacePage: React.FC<MissionWorkspacePageProps> = ({
                 <button
                   type="button"
                   onClick={() => navigate('#/achievements')}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold whitespace-nowrap"
                 >
-                  <span>Claim Completion Certificate</span>
+                  <span>Claim Certificate</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               )}

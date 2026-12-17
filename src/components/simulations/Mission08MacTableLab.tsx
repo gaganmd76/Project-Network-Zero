@@ -146,9 +146,9 @@ export const Mission08MacTableLab: React.FC<Props> = ({ onComplete, isCompleted 
         </div>
 
         <div className="lg:col-span-5 space-y-4">
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 space-y-3">
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                 Frame Generator
               </h3>
               {isCompleted && (
@@ -160,12 +160,12 @@ export const Mission08MacTableLab: React.FC<Props> = ({ onComplete, isCompleted 
 
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="space-y-1">
-                <label htmlFor="m08-src" className="block font-medium text-slate-500">Sender Host</label>
+                <label htmlFor="m08-src" className="block font-medium text-zinc-500">Sender Host</label>
                 <select
                   id="m08-src"
                   value={sourceId}
                   onChange={(e) => setSourceId(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2.5 py-2 text-slate-900 dark:text-slate-100"
+                  className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2.5 py-2 text-zinc-900 dark:text-zinc-100"
                 >
                   {HOSTS.map((h) => (
                     <option key={h.id} value={h.id}>{h.label} ({h.port})</option>
@@ -173,12 +173,12 @@ export const Mission08MacTableLab: React.FC<Props> = ({ onComplete, isCompleted 
                 </select>
               </div>
               <div className="space-y-1">
-                <label htmlFor="m08-dst" className="block font-medium text-slate-500">Destination MAC</label>
+                <label htmlFor="m08-dst" className="block font-medium text-zinc-500">Destination MAC</label>
                 <select
                   id="m08-dst"
                   value={destOption}
                   onChange={(e) => setDestOption(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2.5 py-2 text-slate-900 dark:text-slate-100"
+                  className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2.5 py-2 text-zinc-900 dark:text-zinc-100"
                 >
                   {HOSTS.map((h) => (
                     <option key={h.id} value={h.id}>{h.label} (Unicast)</option>
@@ -192,43 +192,43 @@ export const Mission08MacTableLab: React.FC<Props> = ({ onComplete, isCompleted 
               <button
                 type="button"
                 onClick={handleSendFrame}
-                className="flex-1 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold whitespace-nowrap"
+                className="flex-1 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold whitespace-nowrap"
               >
                 Transmit Ethernet Frame
               </button>
               <button
                 type="button"
                 onClick={handleClearCam}
-                className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap"
+                className="px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-medium text-zinc-700 dark:text-zinc-300 whitespace-nowrap"
               >
                 Clear CAM
               </button>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] overflow-hidden">
-            <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-900 dark:text-slate-100">
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+            <div className="px-4 py-2.5 border-b border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
               SW-01 Dynamic MAC (CAM) Table
             </div>
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-slate-900/70 text-slate-500">
+              <thead className="bg-zinc-50 dark:bg-zinc-900/70 text-zinc-500">
                 <tr>
                   <th className="px-3 py-2 font-medium">Learned MAC Address</th>
                   <th className="px-3 py-2 font-medium">Port</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+              <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 font-mono">
                 {Object.keys(camTable).length === 0 ? (
                   <tr>
-                    <td colSpan={2} className="px-3 py-4 text-center font-sans text-slate-500">
+                    <td colSpan={2} className="px-3 py-4 text-center font-sans text-zinc-500">
                       Table is empty. Send a frame to populate entries.
                     </td>
                   </tr>
                 ) : (
                   Object.entries(camTable).map(([mac, port]) => (
-                    <tr key={mac} className="text-slate-700 dark:text-slate-200">
+                    <tr key={mac} className="text-zinc-700 dark:text-zinc-200">
                       <td className="px-3 py-2">{mac}</td>
-                      <td className="px-3 py-2 text-sky-600 dark:text-sky-400">{port}</td>
+                      <td className="px-3 py-2 text-zinc-900 dark:text-zinc-100">{port}</td>
                     </tr>
                   ))
                 )}

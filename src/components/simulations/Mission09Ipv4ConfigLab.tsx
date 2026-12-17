@@ -104,13 +104,13 @@ export const Mission09Ipv4ConfigLab: React.FC<Props> = ({ onComplete, isComplete
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-4">
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Part 1: Repair NexaTech 192.168.10.0/24 Host Configurations
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Fix invalid octets, duplicate IPs, and mismatched subnet masks so all 4 devices communicate on 192.168.10.0/24.
             </p>
           </div>
@@ -128,31 +128,31 @@ export const Mission09Ipv4ConfigLab: React.FC<Props> = ({ onComplete, isComplete
             return (
               <div
                 key={h.id}
-                className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 p-3.5 space-y-2.5"
+                className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-3.5 space-y-2.5"
               >
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-900 dark:text-slate-100">{h.name}</span>
+                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">{h.name}</span>
                   <span className={`font-mono ${ipOk && cidr === 24 ? 'text-emerald-500' : 'text-amber-500'}`}>
                     {ipOk ? (cidr !== null ? `/${cidr}` : 'Bad Mask') : 'Invalid IP'}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-2.5 text-xs">
                   <label className="space-y-1">
-                    <span className="block text-[11px] text-slate-500">IPv4 Address</span>
+                    <span className="block text-[11px] text-zinc-500">IPv4 Address</span>
                     <input
                       type="text"
                       value={h.ip}
                       onChange={(e) => updateHost(h.id, 'ip', e.target.value)}
-                      className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 font-mono text-slate-900 dark:text-slate-100"
+                      className="w-full rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5 font-mono text-zinc-900 dark:text-zinc-100"
                     />
                   </label>
                   <label className="space-y-1">
-                    <span className="block text-[11px] text-slate-500">Subnet Mask</span>
+                    <span className="block text-[11px] text-zinc-500">Subnet Mask</span>
                     <input
                       type="text"
                       value={h.mask}
                       onChange={(e) => updateHost(h.id, 'mask', e.target.value)}
-                      className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 font-mono text-slate-900 dark:text-slate-100"
+                      className="w-full rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5 font-mono text-zinc-900 dark:text-zinc-100"
                     />
                   </label>
                 </div>
@@ -163,18 +163,18 @@ export const Mission09Ipv4ConfigLab: React.FC<Props> = ({ onComplete, isComplete
       </div>
 
       {/* Binary Conversion Drill */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-4">
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Part 2: 8-Bit Binary-to-Decimal Octet Builder
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Toggle the 8 bits below to construct decimal value <span className="font-mono font-bold text-sky-500">{TARGET_DECIMAL}</span>.
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              Toggle the 8 bits below to construct decimal value <span className="font-mono font-bold text-zinc-900 dark:text-zinc-100">{TARGET_DECIMAL}</span>.
             </p>
           </div>
-          <div className="font-mono text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100">
-            Current Octet = <span className={bitSum === TARGET_DECIMAL ? 'text-emerald-500' : 'text-sky-500'}>{bitSum}</span>
+          <div className="font-mono text-sm font-bold tabular-nums text-zinc-900 dark:text-zinc-100">
+            Current Octet = <span className={bitSum === TARGET_DECIMAL ? 'text-emerald-500' : 'text-zinc-900 dark:text-zinc-100'}>{bitSum}</span>
           </div>
         </div>
 
@@ -188,8 +188,8 @@ export const Mission09Ipv4ConfigLab: React.FC<Props> = ({ onComplete, isComplete
                 onClick={() => toggleBit(idx)}
                 className={`rounded-lg border py-2.5 px-2 text-center transition-colors ${
                   on
-                    ? 'border-sky-500 bg-sky-500/20 text-sky-700 dark:text-sky-200'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-500'
+                    ? 'border-zinc-900 bg-zinc-200 text-zinc-900 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100'
+                    : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-500'
                 }`}
               >
                 <div className="text-[11px] font-mono opacity-75">{weight}</div>
@@ -213,7 +213,7 @@ export const Mission09Ipv4ConfigLab: React.FC<Props> = ({ onComplete, isComplete
         <button
           type="button"
           onClick={handleValidateAll}
-          className="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+          className="px-5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap"
         >
           Validate IPv4 & Binary Configuration
         </button>
@@ -224,7 +224,7 @@ export const Mission09Ipv4ConfigLab: React.FC<Props> = ({ onComplete, isComplete
             setBits([0, 0, 0, 0, 0, 0, 0, 0]);
             setFeedback(null);
           }}
-          className="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap"
+          className="px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-medium text-zinc-700 dark:text-zinc-300 whitespace-nowrap"
         >
           Reset Lab
         </button>

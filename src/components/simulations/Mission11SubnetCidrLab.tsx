@@ -30,7 +30,7 @@ export const Mission11SubnetCidrLab: React.FC<Props> = ({ onComplete, isComplete
     return (
       <div className="flex flex-wrap gap-1 font-mono text-xs">
         {[0, 8, 16, 24].map((start) => (
-          <div key={start} className="flex items-center bg-slate-950 rounded px-1.5 py-1 border border-slate-800">
+          <div key={start} className="flex items-center bg-zinc-950 rounded px-1.5 py-1 border border-zinc-800">
             {rawBits.slice(start, start + 8).map((bit, offset) => {
               const bitIndex = start + offset;
               const isNet = bitIndex < cidr;
@@ -80,14 +80,14 @@ export const Mission11SubnetCidrLab: React.FC<Props> = ({ onComplete, isComplete
   return (
     <div className="space-y-5">
       {/* Interactive Visualiser */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-4">
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Interactive Binary Subnet Mask & CIDR Visualiser
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Adjust any IPv4 address and CIDR prefix to see <span className="text-sky-500 font-medium">Network bits</span> vs. <span className="text-emerald-500 font-medium">Host bits</span> in real time.
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              Adjust any IPv4 address and CIDR prefix to see <span className="text-zinc-900 dark:text-zinc-100 font-medium">Network bits</span> vs. <span className="text-emerald-500 font-medium">Host bits</span> in real time.
             </p>
           </div>
           {isCompleted && (
@@ -99,7 +99,7 @@ export const Mission11SubnetCidrLab: React.FC<Props> = ({ onComplete, isComplete
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
           <div className="md:col-span-5 space-y-1.5">
-            <label htmlFor="m11-ip" className="block text-xs font-medium text-slate-600 dark:text-slate-400">
+            <label htmlFor="m11-ip" className="block text-xs font-medium text-zinc-600 dark:text-zinc-400">
               IPv4 Address
             </label>
             <input
@@ -107,16 +107,16 @@ export const Mission11SubnetCidrLab: React.FC<Props> = ({ onComplete, isComplete
               type="text"
               value={ipInput}
               onChange={(e) => setIpInput(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 font-mono text-sm text-slate-900 dark:text-slate-100"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-sm text-zinc-900 dark:text-zinc-100"
             />
           </div>
 
           <div className="md:col-span-7 space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-              <label htmlFor="m11-cidr" className="font-medium text-slate-600 dark:text-slate-400">
-                CIDR Prefix Length: <span className="font-mono text-sky-500 font-bold">/{cidr}</span>
+              <label htmlFor="m11-cidr" className="font-medium text-zinc-600 dark:text-zinc-400">
+                CIDR Prefix Length: <span className="font-mono text-zinc-900 dark:text-zinc-100 font-bold">/{cidr}</span>
               </label>
-              <span className="font-mono text-slate-500">{cidrToMask(cidr)}</span>
+              <span className="font-mono text-zinc-500">{cidrToMask(cidr)}</span>
             </div>
             <input
               id="m11-cidr"
@@ -138,17 +138,17 @@ export const Mission11SubnetCidrLab: React.FC<Props> = ({ onComplete, isComplete
           />
         ) : (
           <div className="space-y-4 pt-2">
-            <div className="space-y-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 p-4">
+            <div className="space-y-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="text-xs font-medium text-slate-500 w-32">IPv4 Binary:</span>
+                <span className="text-xs font-medium text-zinc-500 w-32">IPv4 Binary:</span>
                 {renderBitBlocks(details.ipBinary)}
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="text-xs font-medium text-slate-500 w-32">Subnet Mask:</span>
+                <span className="text-xs font-medium text-zinc-500 w-32">Subnet Mask:</span>
                 {renderBitBlocks(details.maskBinary)}
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="text-xs font-medium text-slate-500 w-32">Network (AND):</span>
+                <span className="text-xs font-medium text-zinc-500 w-32">Network (AND):</span>
                 {renderBitBlocks(details.networkBinary)}
               </div>
             </div>
@@ -164,10 +164,10 @@ export const Mission11SubnetCidrLab: React.FC<Props> = ({ onComplete, isComplete
               ].map(([lbl, val]) => (
                 <div
                   key={lbl}
-                  className="rounded-lg border border-slate-200 dark:border-slate-800 p-3 bg-slate-50/70 dark:bg-slate-900/40"
+                  className="rounded-lg border border-zinc-200 dark:border-zinc-800 p-3 bg-zinc-50/70 dark:bg-zinc-900/40"
                 >
-                  <div className="text-[11px] text-slate-500">{lbl}</div>
-                  <div className="font-mono font-semibold text-slate-900 dark:text-slate-100 mt-1 tabular-nums">
+                  <div className="text-[11px] text-zinc-500">{lbl}</div>
+                  <div className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 mt-1 tabular-nums">
                     {val}
                   </div>
                 </div>
@@ -178,19 +178,19 @@ export const Mission11SubnetCidrLab: React.FC<Props> = ({ onComplete, isComplete
       </div>
 
       {/* CIDR Conversion Challenge */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-4">
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
             CIDR Calculation Verification Drill
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
             Solve without peeking—or test your reasoning in the visualiser above, then enter the values below.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <label className="space-y-1.5">
-            <span className="block font-medium text-slate-700 dark:text-slate-300">
+            <span className="block font-medium text-zinc-700 dark:text-zinc-300">
               Network Address of <span className="font-mono">192.168.80.195/27</span>
             </span>
             <input
@@ -198,11 +198,11 @@ export const Mission11SubnetCidrLab: React.FC<Props> = ({ onComplete, isComplete
               placeholder="e.g. 192.168.80.x"
               value={drillNetwork}
               onChange={(e) => setDrillNetwork(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 font-mono text-slate-900 dark:text-slate-100"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-zinc-900 dark:text-zinc-100"
             />
           </label>
           <label className="space-y-1.5">
-            <span className="block font-medium text-slate-700 dark:text-slate-300">
+            <span className="block font-medium text-zinc-700 dark:text-zinc-300">
               Broadcast Address of <span className="font-mono">192.168.80.195/27</span>
             </span>
             <input
@@ -210,11 +210,11 @@ export const Mission11SubnetCidrLab: React.FC<Props> = ({ onComplete, isComplete
               placeholder="e.g. 192.168.80.x"
               value={drillBroadcast}
               onChange={(e) => setDrillBroadcast(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 font-mono text-slate-900 dark:text-slate-100"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-zinc-900 dark:text-zinc-100"
             />
           </label>
           <label className="space-y-1.5">
-            <span className="block font-medium text-slate-700 dark:text-slate-300">
+            <span className="block font-medium text-zinc-700 dark:text-zinc-300">
               CIDR prefix for <span className="font-mono">255.255.255.240</span>
             </span>
             <input
@@ -222,7 +222,7 @@ export const Mission11SubnetCidrLab: React.FC<Props> = ({ onComplete, isComplete
               placeholder="e.g. /28"
               value={drillCidrFromMask}
               onChange={(e) => setDrillCidrFromMask(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 font-mono text-slate-900 dark:text-slate-100"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-zinc-900 dark:text-zinc-100"
             />
           </label>
         </div>
@@ -238,7 +238,7 @@ export const Mission11SubnetCidrLab: React.FC<Props> = ({ onComplete, isComplete
         <button
           type="button"
           onClick={handleCheckDrill}
-          className="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+          className="px-5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap"
         >
           Verify CIDR Drill
         </button>

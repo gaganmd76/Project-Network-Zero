@@ -42,12 +42,12 @@ export const NetworkConnection: React.FC<NetworkConnectionProps> = ({
   dashed = false,
   onClick,
 }) => {
-  const stroke =
+  const strokeClass =
     status === 'failed'
-      ? '#EF4444'
+      ? 'stroke-rose-500'
       : status === 'active' || status === 'animated'
-      ? '#38BDF8'
-      : '#475569';
+      ? 'stroke-zinc-800 dark:stroke-zinc-200'
+      : 'stroke-zinc-400 dark:stroke-zinc-600';
 
   const midX = (x1 + x2) / 2;
   const midY = (y1 + y2) / 2;
@@ -69,16 +69,15 @@ export const NetworkConnection: React.FC<NetworkConnectionProps> = ({
         y1={y1}
         x2={x2}
         y2={y2}
-        stroke={stroke}
-        strokeWidth={status === 'active' || status === 'animated' ? 2.5 : 2}
+        strokeWidth={status === 'active' || status === 'animated' ? 2.2 : 1.8}
         strokeDasharray={status === 'failed' ? '5 4' : dashed ? '6 4' : undefined}
-        className={status === 'animated' ? 'animate-flow-dash' : undefined}
+        className={`${strokeClass} ${status === 'animated' ? 'animate-flow-dash' : ''}`}
         strokeLinecap="round"
       />
       {status === 'failed' && (
         <g transform={`translate(${midX}, ${midY})`}>
-          <circle r={9} fill="#1E293B" stroke="#EF4444" strokeWidth={1.5} />
-          <path d="M-3.5 -3.5 L3.5 3.5 M3.5 -3.5 L-3.5 3.5" stroke="#EF4444" strokeWidth={1.8} />
+          <circle r={9} className="fill-zinc-900 stroke-rose-500" strokeWidth={1.5} />
+          <path d="M-3.5 -3.5 L3.5 3.5 M3.5 -3.5 L-3.5 3.5" className="stroke-rose-500" strokeWidth={1.8} />
         </g>
       )}
       {label && status !== 'failed' && (
@@ -89,13 +88,13 @@ export const NetworkConnection: React.FC<NetworkConnectionProps> = ({
             width={label.length * 7 + 12}
             height={17}
             rx={4}
-            className="fill-slate-900/90 stroke-slate-700"
+            className="fill-white/95 dark:fill-zinc-900/95 stroke-zinc-300 dark:stroke-zinc-700"
             strokeWidth={1}
           />
           <text
             textAnchor="middle"
             y={3}
-            className="fill-slate-200 font-mono text-[10px]"
+            className="fill-zinc-800 dark:fill-zinc-200 font-mono text-[10px]"
           >
             {label}
           </text>
@@ -125,75 +124,75 @@ export const NetworkNode: React.FC<NetworkNodeProps> = ({
   const borderStroke = isFailed
     ? '#EF4444'
     : selected
-    ? '#38BDF8'
+    ? '#FAFAFA'
     : isWarning
     ? '#F59E0B'
     : isHealthy
     ? '#10B981'
-    : '#334155';
+    : '#52525B';
 
   const renderSymbol = () => {
     switch (node.type) {
       case 'router':
         return (
           <g>
-            <circle cx={0} cy={-2} r={14} className="fill-sky-500/15 stroke-sky-400" strokeWidth={1.6} />
-            <path d="M-7 -2 H7 M0 -9 V5 M-4 -6 L0 -9 L4 -6 M-4 2 L0 5 L4 2" stroke="#38BDF8" strokeWidth={1.5} fill="none" />
+            <circle cx={0} cy={-2} r={14} className="fill-zinc-800 stroke-zinc-200" strokeWidth={1.5} />
+            <path d="M-7 -2 H7 M0 -9 V5 M-4 -6 L0 -9 L4 -6 M-4 2 L0 5 L4 2" stroke="#E4E4E7" strokeWidth={1.5} fill="none" />
           </g>
         );
       case 'switch':
         return (
           <g>
-            <rect x={-17} y={-11} width={34} height={18} rx={3} className="fill-cyan-500/15 stroke-cyan-400" strokeWidth={1.5} />
-            <path d="M-10 -4 H10 M5 -7 L10 -4 L5 -1 M10 2 H-10 M-5 -1 L-10 2 L-5 5" stroke="#22D3EE" strokeWidth={1.4} fill="none" />
+            <rect x={-17} y={-11} width={34} height={18} rx={3} className="fill-zinc-800 stroke-zinc-200" strokeWidth={1.5} />
+            <path d="M-10 -4 H10 M5 -7 L10 -4 L5 -1 M10 2 H-10 M-5 -1 L-10 2 L-5 5" stroke="#E4E4E7" strokeWidth={1.4} fill="none" />
           </g>
         );
       case 'hub':
         return (
           <g>
-            <rect x={-16} y={-10} width={32} height={16} rx={3} className="fill-amber-500/15 stroke-amber-400" strokeWidth={1.5} />
+            <rect x={-16} y={-10} width={32} height={16} rx={3} className="fill-zinc-800 stroke-amber-400" strokeWidth={1.5} />
             <path d="M-9 -2 H9 M4 -5 L9 -2 L4 1" stroke="#FBBF24" strokeWidth={1.5} fill="none" />
           </g>
         );
       case 'modem':
         return (
           <g>
-            <rect x={-15} y={-11} width={30} height={18} rx={3} className="fill-indigo-500/15 stroke-indigo-400" strokeWidth={1.5} />
+            <rect x={-15} y={-11} width={30} height={18} rx={3} className="fill-zinc-800 stroke-zinc-200" strokeWidth={1.5} />
             <circle cx={-7} cy={-2} r={2} fill="#34D399" />
-            <circle cx={0} cy={-2} r={2} fill="#38BDF8" />
-            <circle cx={7} cy={-2} r={2} fill="#818CF8" />
+            <circle cx={0} cy={-2} r={2} fill="#E4E4E7" />
+            <circle cx={7} cy={-2} r={2} fill="#A1A1AA" />
           </g>
         );
       case 'ap':
         return (
           <g>
-            <path d="M-11 -4 A15 15 0 0 1 11 -4 M-7 0 A9 9 0 0 1 7 0" stroke="#38BDF8" strokeWidth={1.6} fill="none" />
-            <circle cx={0} cy={5} r={3} fill="#38BDF8" />
+            <path d="M-11 -4 A15 15 0 0 1 11 -4 M-7 0 A9 9 0 0 1 7 0" stroke="#E4E4E7" strokeWidth={1.6} fill="none" />
+            <circle cx={0} cy={5} r={3} fill="#E4E4E7" />
           </g>
         );
       case 'server':
         return (
           <g>
-            <rect x={-12} y={-14} width={24} height={24} rx={3} className="fill-emerald-500/15 stroke-emerald-400" strokeWidth={1.5} />
-            <line x1={-7} y1={-7} x2={7} y2={-7} stroke="#34D399" strokeWidth={1.5} />
-            <line x1={-7} y1={-1} x2={7} y2={-1} stroke="#34D399" strokeWidth={1.5} />
-            <line x1={-7} y1={5} x2={2} y2={5} stroke="#34D399" strokeWidth={1.5} />
+            <rect x={-12} y={-14} width={24} height={24} rx={3} className="fill-zinc-800 stroke-zinc-200" strokeWidth={1.5} />
+            <line x1={-7} y1={-7} x2={7} y2={-7} stroke="#E4E4E7" strokeWidth={1.5} />
+            <line x1={-7} y1={-1} x2={7} y2={-1} stroke="#E4E4E7" strokeWidth={1.5} />
+            <line x1={-7} y1={5} x2={2} y2={5} stroke="#A1A1AA" strokeWidth={1.5} />
           </g>
         );
       case 'cloud':
         return (
           <path
             d="M-12 6 H12 A7 7 0 0 0 13 -7 A9 9 0 0 0 -4 -10 A7 7 0 0 0 -13 -3 A6 6 0 0 0 -12 6 Z"
-            className="fill-sky-500/15 stroke-sky-300"
+            className="fill-zinc-800 stroke-zinc-200"
             strokeWidth={1.5}
           />
         );
       default:
         return (
           <g>
-            <rect x={-14} y={-13} width={28} height={18} rx={2.5} className="fill-slate-800 stroke-sky-400" strokeWidth={1.5} />
-            <line x1={-6} y1={8} x2={6} y2={8} stroke="#38BDF8" strokeWidth={1.8} />
-            <line x1={0} y1={5} x2={0} y2={8} stroke="#38BDF8" strokeWidth={1.8} />
+            <rect x={-14} y={-13} width={28} height={18} rx={2.5} className="fill-zinc-800 stroke-zinc-200" strokeWidth={1.5} />
+            <line x1={-6} y1={8} x2={6} y2={8} stroke="#E4E4E7" strokeWidth={1.8} />
+            <line x1={0} y1={5} x2={0} y2={8} stroke="#E4E4E7" strokeWidth={1.8} />
           </g>
         );
     }
@@ -215,7 +214,7 @@ export const NetworkNode: React.FC<NetworkNodeProps> = ({
         width={68}
         height={52}
         rx={10}
-        className="fill-slate-900/95"
+        className="fill-zinc-900"
         stroke={borderStroke}
         strokeWidth={selected ? 2.2 : 1.4}
       />
@@ -229,7 +228,7 @@ export const NetworkNode: React.FC<NetworkNodeProps> = ({
       <text
         y={40}
         textAnchor="middle"
-        className="fill-slate-800 dark:fill-slate-100 text-[11px] font-semibold"
+        className="fill-zinc-800 dark:fill-zinc-100 text-[11px] font-semibold"
       >
         {node.label}
       </text>
@@ -237,7 +236,7 @@ export const NetworkNode: React.FC<NetworkNodeProps> = ({
         <text
           y={53}
           textAnchor="middle"
-          className="fill-slate-500 dark:fill-slate-400 font-mono text-[10px]"
+          className="fill-zinc-500 dark:fill-zinc-400 font-mono text-[10px]"
         >
           {node.sublabel}
         </text>
@@ -268,7 +267,7 @@ export const NetworkCanvas: React.FC<NetworkCanvasProps> = ({
   onPointerUp,
 }) => {
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-[#0B1222]">
+    <div className="w-full overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-950">
       <svg
         ref={svgRef}
         viewBox={`0 0 ${width} ${height}`}
@@ -284,7 +283,7 @@ export const NetworkCanvas: React.FC<NetworkCanvasProps> = ({
             <path
               d="M 28 0 L 0 0 0 28"
               fill="none"
-              className="stroke-slate-300/40 dark:stroke-slate-800/60"
+              className="stroke-zinc-300/60 dark:stroke-zinc-800/80"
               strokeWidth="0.75"
             />
           </pattern>

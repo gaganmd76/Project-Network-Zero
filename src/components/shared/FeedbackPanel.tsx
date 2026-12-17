@@ -35,41 +35,34 @@ export const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
 }) => {
   const styles = {
     success: {
-      box: 'border-emerald-500/35 bg-emerald-500/10 text-emerald-900 dark:text-emerald-100',
-      icon: <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />,
-      badge: 'Verified',
+      box: 'border-emerald-500/30 bg-emerald-500/5 text-zinc-900 dark:text-zinc-100',
+      icon: <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />,
     },
     error: {
-      box: 'border-rose-500/35 bg-rose-500/10 text-rose-900 dark:text-rose-100',
-      icon: <XCircle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />,
-      badge: 'Action Required',
+      box: 'border-rose-500/30 bg-rose-500/5 text-zinc-900 dark:text-zinc-100',
+      icon: <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />,
     },
     warning: {
-      box: 'border-amber-500/35 bg-amber-500/10 text-amber-900 dark:text-amber-100',
-      icon: <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />,
-      badge: 'Diagnostic Note',
+      box: 'border-amber-500/30 bg-amber-500/5 text-zinc-900 dark:text-zinc-100',
+      icon: <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />,
     },
     info: {
-      box: 'border-sky-500/35 bg-sky-500/10 text-sky-900 dark:text-sky-100',
-      icon: <Info className="w-5 h-5 text-sky-500 shrink-0 mt-0.5" />,
-      badge: 'Guidance',
+      box: 'border-zinc-300 dark:border-zinc-700 bg-zinc-100/70 dark:bg-zinc-800/40 text-zinc-900 dark:text-zinc-100',
+      icon: <Info className="w-5 h-5 text-zinc-600 dark:text-zinc-300 shrink-0 mt-0.5" />,
     },
   }[variant];
 
   return (
     <div
       role="status"
-      className={`rounded-xl border px-4 py-3.5 transition-colors ${styles.box}`}
+      className={`rounded-xl border px-4 py-3 transition-colors ${styles.box}`}
     >
       <div className="flex items-start gap-3">
         {styles.icon}
-        <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm font-semibold">{title}</span>
-            <span className="text-xs opacity-75">· {styles.badge}</span>
-          </div>
-          <p className="text-sm opacity-90 leading-relaxed">{message}</p>
-          {detail && <p className="text-xs opacity-80 leading-relaxed pt-0.5">{detail}</p>}
+        <div className="min-w-0 flex-1 space-y-0.5">
+          <div className="text-sm font-semibold">{title}</div>
+          <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">{message}</p>
+          {detail && <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed pt-0.5">{detail}</p>}
         </div>
       </div>
     </div>
@@ -93,30 +86,30 @@ export const XPNotification: React.FC<XPNotificationProps> = ({
     <div
       role="status"
       aria-live="polite"
-      className="no-print fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-sky-500/40 bg-slate-900 text-slate-100 shadow-xl px-4 py-3 flex items-center gap-3"
+      className="no-print fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-900 dark:bg-zinc-100 text-zinc-100 dark:text-zinc-900 shadow-lg px-4 py-3 flex items-center gap-3"
     >
-      <div className="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
-        <Award className="w-5 h-5" />
+      <div className="w-8 h-8 rounded-lg bg-zinc-800 dark:bg-zinc-200 text-zinc-100 dark:text-zinc-900 flex items-center justify-center shrink-0">
+        <Award className="w-4 h-4" />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="text-xs font-mono text-sky-400 tabular-nums">
-          {xpAmount > 0 ? `+${xpAmount} XP Earned` : 'Achievement Unlocked'}
+        <div className="text-[11px] font-mono opacity-75 tabular-nums">
+          {xpAmount > 0 ? `+${xpAmount} XP` : 'Notification'}
         </div>
-        <div className="text-sm font-medium truncate">{message}</div>
+        <div className="text-xs font-medium truncate">{message}</div>
       </div>
       <button
         type="button"
         onClick={onDismiss}
-        className="text-xs text-slate-400 hover:text-slate-200 px-2 py-1 rounded whitespace-nowrap shrink-0"
+        className="text-xs opacity-70 hover:opacity-100 px-2 py-1 rounded whitespace-nowrap shrink-0"
       >
-        Dismiss
+        Close
       </button>
     </div>
   );
 };
 
 function renderAchievementIcon(iconName: string, unlocked: boolean) {
-  const cls = `w-5 h-5 ${unlocked ? 'text-sky-500 dark:text-sky-400' : 'text-slate-400 dark:text-slate-600'}`;
+  const cls = `w-4 h-4 ${unlocked ? 'text-zinc-900 dark:text-zinc-100' : 'text-zinc-400 dark:text-zinc-600'}`;
   switch (iconName) {
     case 'Cable':
       return <Cable className={cls} />;
@@ -158,43 +151,40 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
     <div
       className={`rounded-xl border p-4 transition-colors ${
         unlocked
-          ? 'border-sky-500/35 bg-white dark:bg-[#0F172A]'
-          : 'border-slate-200 dark:border-slate-800/80 bg-slate-100/60 dark:bg-[#0B1120]/70 opacity-75'
+          ? 'border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900'
+          : 'border-zinc-200 dark:border-zinc-800/80 bg-zinc-100/60 dark:bg-zinc-900/40 opacity-65'
       }`}
     >
-      <div className="flex items-start gap-3.5">
+      <div className="flex items-start gap-3">
         <div
-          className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border ${
+          className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border ${
             unlocked
-              ? 'border-sky-500/30 bg-sky-500/10'
-              : 'border-slate-200 dark:border-slate-800 bg-slate-200/60 dark:bg-slate-900'
+              ? 'border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800'
+              : 'border-zinc-200 dark:border-zinc-800 bg-zinc-200/50 dark:bg-zinc-900'
           }`}
         >
           {unlocked ? (
             renderAchievementIcon(achievement.iconName, true)
           ) : (
-            <Lock className="w-4 h-4 text-slate-400 dark:text-slate-600" />
+            <Lock className="w-4 h-4 text-zinc-400 dark:text-zinc-600" />
           )}
         </div>
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
               {achievement.title}
             </h3>
             <span
               className={`text-xs font-medium shrink-0 ${
-                unlocked ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'
+                unlocked ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-400'
               }`}
             >
               {unlocked ? 'Earned' : 'Locked'}
             </span>
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-            {achievement.description}
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            {unlocked ? achievement.description : achievement.criteriaText}
           </p>
-          <div className="text-xs text-slate-500 dark:text-slate-500 pt-1">
-            Requirement: {achievement.criteriaText}
-          </div>
         </div>
       </div>
     </div>
@@ -219,14 +209,14 @@ export const ProgressTracker: React.FC<ProgressTrackerProps> = ({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between text-xs">
-        <span className="font-medium text-slate-700 dark:text-slate-300">{label}</span>
-        <span className="font-mono tabular-nums text-slate-600 dark:text-slate-400">
+        <span className="font-medium text-zinc-700 dark:text-zinc-300">{label}</span>
+        <span className="font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
           {current}/{total} {unitLabel} ({pct}%)
         </span>
       </div>
-      <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+      <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
         <div
-          className="h-full rounded-full bg-sky-500 transition-[width] duration-300"
+          className="h-full rounded-full bg-zinc-900 dark:bg-zinc-100 transition-[width] duration-300"
           style={{ width: `${pct}%` }}
         />
       </div>

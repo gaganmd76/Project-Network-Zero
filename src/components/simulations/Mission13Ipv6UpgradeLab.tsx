@@ -87,13 +87,13 @@ export const Mission13Ipv6UpgradeLab: React.FC<Props> = ({ onComplete, isComplet
   return (
     <div className="space-y-5">
       {/* Live IPv6 Parser Sandbox */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-4">
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Live 128-Bit IPv6 Address Inspector
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               Test any IPv6 notation below to inspect canonical RFC 5952 compression, full expansion, and address classification.
             </p>
           </div>
@@ -109,73 +109,73 @@ export const Mission13Ipv6UpgradeLab: React.FC<Props> = ({ onComplete, isComplet
           aria-label="Test IPv6 address"
           value={sandboxAddr}
           onChange={(e) => setSandboxAddr(e.target.value)}
-          className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 font-mono text-sm text-slate-900 dark:text-slate-100"
+          className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-sm text-zinc-900 dark:text-zinc-100"
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-3">
-            <div className="text-slate-500">Full 8-Hextet Expansion</div>
-            <div className="font-mono font-semibold text-slate-900 dark:text-slate-100 mt-1 break-all">
+          <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-3">
+            <div className="text-zinc-500">Full 8-Hextet Expansion</div>
+            <div className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 mt-1 break-all">
               {liveExpanded ?? 'Invalid IPv6 syntax'}
             </div>
           </div>
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-3">
-            <div className="text-slate-500">Canonical Compressed (RFC 5952)</div>
-            <div className="font-mono font-semibold text-sky-600 dark:text-sky-400 mt-1 break-all">
+          <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-3">
+            <div className="text-zinc-500">Canonical Compressed (RFC 5952)</div>
+            <div className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 mt-1 break-all">
               {liveCompressed ?? 'Invalid IPv6 syntax'}
             </div>
           </div>
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-3">
-            <div className="text-slate-500">Detected Address Type</div>
+          <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-3">
+            <div className="text-zinc-500">Detected Address Type</div>
             <div className="font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
               {liveClass.type}
             </div>
-            <div className="text-[11px] text-slate-500 mt-0.5">{liveClass.explanation}</div>
+            <div className="text-[11px] text-zinc-500 mt-0.5">{liveClass.explanation}</div>
           </div>
         </div>
       </div>
 
       {/* Upgrade Challenge */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 space-y-4">
-        <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
+        <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
           NexaTech Dual-Stack IPv6 Migration Tasks
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <label className="space-y-1.5">
-            <span className="block font-medium text-slate-700 dark:text-slate-300">
-              1. Expand <span className="font-mono text-sky-500">2001:db8:a::15</span> to full 32-hex notation:
+            <span className="block font-medium text-zinc-700 dark:text-zinc-300">
+              1. Expand <span className="font-mono text-zinc-900 dark:text-zinc-100">2001:db8:a::15</span> to full 32-hex notation:
             </span>
             <input
               type="text"
               placeholder="xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx"
               value={expandAns}
               onChange={(e) => setExpandAns(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 font-mono text-slate-900 dark:text-slate-100"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-zinc-900 dark:text-zinc-100"
             />
           </label>
 
           <label className="space-y-1.5">
-            <span className="block font-medium text-slate-700 dark:text-slate-300">
-              2. Compress <span className="font-mono text-sky-500">fe80:0000:0000:0000:021a:2bff:fe3c:0040</span>:
+            <span className="block font-medium text-zinc-700 dark:text-zinc-300">
+              2. Compress <span className="font-mono text-zinc-900 dark:text-zinc-100">fe80:0000:0000:0000:021a:2bff:fe3c:0040</span>:
             </span>
             <input
               type="text"
               placeholder="fe80::..."
               value={compressAns}
               onChange={(e) => setCompressAns(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 font-mono text-slate-900 dark:text-slate-100"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-zinc-900 dark:text-zinc-100"
             />
           </label>
 
           <label className="space-y-1.5">
-            <span className="block font-medium text-slate-700 dark:text-slate-300">
-              3a. Address type of <span className="font-mono text-sky-500">ff02::1</span>:
+            <span className="block font-medium text-zinc-700 dark:text-zinc-300">
+              3a. Address type of <span className="font-mono text-zinc-900 dark:text-zinc-100">ff02::1</span>:
             </span>
             <select
               value={typeQ1}
               onChange={(e) => setTypeQ1(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-slate-100"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-zinc-900 dark:text-zinc-100"
             >
               <option value="">Select type...</option>
               <option value="Global Unicast">Global Unicast</option>
@@ -186,13 +186,13 @@ export const Mission13Ipv6UpgradeLab: React.FC<Props> = ({ onComplete, isComplet
           </label>
 
           <label className="space-y-1.5">
-            <span className="block font-medium text-slate-700 dark:text-slate-300">
-              3b. Address type of <span className="font-mono text-sky-500">::1</span>:
+            <span className="block font-medium text-zinc-700 dark:text-zinc-300">
+              3b. Address type of <span className="font-mono text-zinc-900 dark:text-zinc-100">::1</span>:
             </span>
             <select
               value={typeQ2}
               onChange={(e) => setTypeQ2(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-slate-100"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-zinc-900 dark:text-zinc-100"
             >
               <option value="">Select type...</option>
               <option value="Global Unicast">Global Unicast</option>
@@ -203,7 +203,7 @@ export const Mission13Ipv6UpgradeLab: React.FC<Props> = ({ onComplete, isComplet
           </label>
 
           <label className="space-y-1.5">
-            <span className="block font-medium text-slate-700 dark:text-slate-300">
+            <span className="block font-medium text-zinc-700 dark:text-zinc-300">
               4a. Configure Core Router Global Unicast (e.g. <span className="font-mono">2001:db8:10::1</span>):
             </span>
             <input
@@ -211,12 +211,12 @@ export const Mission13Ipv6UpgradeLab: React.FC<Props> = ({ onComplete, isComplet
               placeholder="2001:db8:10::1"
               value={routerGua}
               onChange={(e) => setRouterGua(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 font-mono text-slate-900 dark:text-slate-100"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-zinc-900 dark:text-zinc-100"
             />
           </label>
 
           <label className="space-y-1.5">
-            <span className="block font-medium text-slate-700 dark:text-slate-300">
+            <span className="block font-medium text-zinc-700 dark:text-zinc-300">
               4b. Configure Core Router Link-Local (e.g. <span className="font-mono">fe80::1</span>):
             </span>
             <input
@@ -224,7 +224,7 @@ export const Mission13Ipv6UpgradeLab: React.FC<Props> = ({ onComplete, isComplet
               placeholder="fe80::1"
               value={routerLinkLocal}
               onChange={(e) => setRouterLinkLocal(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 font-mono text-slate-900 dark:text-slate-100"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-zinc-900 dark:text-zinc-100"
             />
           </label>
         </div>
@@ -241,7 +241,7 @@ export const Mission13Ipv6UpgradeLab: React.FC<Props> = ({ onComplete, isComplet
         <button
           type="button"
           onClick={handleVerifyUpgrade}
-          className="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+          className="px-5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap"
         >
           Verify IPv6 Upgrade Configuration
         </button>

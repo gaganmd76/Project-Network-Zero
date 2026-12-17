@@ -95,14 +95,14 @@ export const Mission02ScopeLab: React.FC<Props> = ({ onComplete, isCompleted }) 
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
             NexaTech Deployment Classification Matrix
           </h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-xs text-zinc-600 dark:text-zinc-400">
             Inspect each site’s physical distance and transmission technology, then assign PAN, LAN, MAN, or WAN.
           </p>
         </div>
-        <div className="text-xs font-mono tabular-nums text-slate-500">
+        <div className="text-xs font-mono tabular-nums text-zinc-500">
           Assigned: {Object.keys(answers).length}/{SCENARIOS.length}
           {isCompleted && ' · Lab Completed'}
         </div>
@@ -116,20 +116,20 @@ export const Mission02ScopeLab: React.FC<Props> = ({ onComplete, isCompleted }) 
           return (
             <div
               key={sc.id}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 space-y-3"
+              className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3"
             >
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="space-y-1 max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="font-semibold text-sm text-slate-900 dark:text-slate-100">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                    <span className="font-semibold text-sm text-zinc-900 dark:text-zinc-100">
                       {sc.title}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-mono text-sky-600 dark:text-sky-400">{sc.distance}</span>
+                    <span className="font-mono text-zinc-900 dark:text-zinc-100">{sc.distance}</span>
                     <span aria-hidden="true">·</span>
                     <span>{sc.technology}</span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
                     {sc.context}
                   </p>
                 </div>
@@ -142,8 +142,8 @@ export const Mission02ScopeLab: React.FC<Props> = ({ onComplete, isCompleted }) 
                       onClick={() => handleSelect(sc.id, opt)}
                       className={`px-3.5 py-2 rounded-lg text-xs font-mono font-semibold border transition-colors whitespace-nowrap ${
                         picked === opt
-                          ? 'border-sky-500 bg-sky-500/15 text-sky-600 dark:text-sky-300'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-400'
+                          ? 'border-zinc-900 bg-zinc-100 text-zinc-900 dark:border-zinc-100 dark:bg-zinc-800 dark:text-zinc-100'
+                          : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400'
                       }`}
                     >
                       {opt}
@@ -190,14 +190,14 @@ export const Mission02ScopeLab: React.FC<Props> = ({ onComplete, isCompleted }) 
           type="button"
           onClick={handleVerify}
           disabled={!allAnswered}
-          className="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors whitespace-nowrap"
+          className="px-5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 disabled:opacity-45 disabled:cursor-not-allowed text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap"
         >
           Verify Scope Blueprint
         </button>
         <button
           type="button"
           onClick={handleReset}
-          className="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition-colors whitespace-nowrap"
+          className="px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium transition-colors whitespace-nowrap"
         >
           Reset Selections
         </button>
